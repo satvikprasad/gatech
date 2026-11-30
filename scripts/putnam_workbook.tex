@@ -1,0 +1,863 @@
+% Putnam technique workbook
+% Compile with XeLaTeX or LuaLaTeX to get real Arial (pdfLaTeX falls back to Helvetica).
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[scaled]{helvet}        % Helvetica clone; Arial needs XeLaTeX/LuaLaTeX
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Arial}{\setmainfont{Arial}\setsansfont{Arial}}{%
+    \IfFontExistsTF{Liberation Sans}{\setmainfont{Liberation Sans}\setsansfont{Liberation Sans}}{%
+      \setmainfont{TeX Gyre Heros}\setsansfont{TeX Gyre Heros}}}
+\fi
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+
+% \putnam{year}{problem}: heading with links to the problem sheet, its TeX source, and solutions
+\newcommand{\putnam}[2]{%
+  \subsection*{#1 #2}\phantomsection\label{p:#1#2}%
+  {\small
+   \href{https://kskedlaya.org/putnam-archive/#1.pdf}{problems PDF} \textbar{}
+   \href{https://kskedlaya.org/putnam-archive/#1.tex}{problems TeX} \textbar{}
+   \href{https://kskedlaya.org/putnam-archive/#1s.pdf}{solutions PDF}\par}}
+\newenvironment{statement}{\par\medskip\noindent\textbf{Problem.}\ }{\par}
+\newenvironment{scratch}{\par\medskip\noindent\textbf{Ideas tried.}\ }{\par}
+\newenvironment{solution}{\par\medskip\noindent\textbf{Solution.}\ }{\hfill$\blacksquare$\par}
+\newcommand{\takeaway}[1]{\par\medskip\noindent\textbf{Trigger $\to$ tool:}\ #1\par}
+\newcommand{\seeearlier}[2]{\subsection*{#1 #2}\noindent See page~\pageref{p:#1#2}.\par}
+
+\title{Putnam Technique Workbook}
+\author{}
+\date{Exam: Saturday, December 5, 2026}
+
+\begin{document}
+\maketitle
+\noindent Sections are ordered by how often each technique appeared in the 2010--2023 exams.
+Paste each statement from the linked TeX source into its \texttt{statement} block,
+then type your work below it.
+\tableofcontents
+\newpage
+
+\section{Recurrence manipulation and telescoping}
+
+\putnam{2011}{A2}
+\begin{statement}
+% paste the statement of 2011 A2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2016}{B1}
+\begin{statement}
+% paste the statement of 2016 B1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2013}{B1}
+\begin{statement}
+% paste the statement of 2013 B1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2014}{A3}
+\begin{statement}
+% paste the statement of 2014 A3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2020}{A2}
+\begin{statement}
+% paste the statement of 2020 A2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2019}{B2}
+\begin{statement}
+% paste the statement of 2019 B2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\newpage
+
+\section{Modular arithmetic with a factoring step}
+
+\putnam{2018}{A1}
+\begin{statement}
+% paste the statement of 2018 A1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2020}{A1}
+\begin{statement}
+% paste the statement of 2020 A1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2017}{B2}
+\begin{statement}
+% paste the statement of 2017 B2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2019}{A1}
+\begin{statement}
+% paste the statement of 2019 A1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2011}{B2}
+\begin{statement}
+% paste the statement of 2011 B2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2023}{B2}
+\begin{statement}
+% paste the statement of 2023 B2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\newpage
+
+\section{Asymptotic and Taylor estimates}
+
+\putnam{2023}{A1}
+\begin{statement}
+% paste the statement of 2023 A1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2021}{A2}
+\begin{statement}
+% paste the statement of 2021 A2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2016}{A2}
+\begin{statement}
+% paste the statement of 2016 A2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2020}{A3}
+\begin{statement}
+% paste the statement of 2020 A3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2011}{A3}
+\begin{statement}
+% paste the statement of 2011 A3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\newpage
+
+\section{Parity, colouring and pairing strategies}
+
+\putnam{2018}{B1}
+\begin{statement}
+% paste the statement of 2018 B1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2019}{B1}
+\begin{statement}
+% paste the statement of 2019 B1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2010}{B2}
+\begin{statement}
+% paste the statement of 2010 B2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2020}{B2}
+\begin{statement}
+% paste the statement of 2020 B2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2016}{A4}
+\begin{statement}
+% paste the statement of 2016 A4 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\newpage
+
+\section{AM--GM and Cauchy--Schwarz}
+
+\putnam{2010}{B1}
+\begin{statement}
+% paste the statement of 2010 B1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2017}{A3}
+\begin{statement}
+% paste the statement of 2017 A3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2021}{B2}
+\begin{statement}
+% paste the statement of 2021 B2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2019}{A3}
+\begin{statement}
+% paste the statement of 2019 A3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\newpage
+
+\section{Extremal principle}
+
+\putnam{2016}{B3}
+\begin{statement}
+% paste the statement of 2016 B3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2013}{A2}
+\begin{statement}
+% paste the statement of 2013 A2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2015}{A1}
+\begin{statement}
+% paste the statement of 2015 A1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2018}{A3}
+\begin{statement}
+% paste the statement of 2018 A3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2014}{B2}
+\begin{statement}
+% paste the statement of 2014 B2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\newpage
+
+\section{Determinant tricks}
+
+\putnam{2014}{A2}
+\begin{statement}
+% paste the statement of 2014 A2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2018}{A2}
+\begin{statement}
+% paste the statement of 2018 A2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2017}{A2}
+\begin{statement}
+% paste the statement of 2017 A2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2019}{B3}
+\begin{statement}
+% paste the statement of 2019 B3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2011}{A4}
+\begin{statement}
+% paste the statement of 2011 A4 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\newpage
+
+\section{Integer-polynomial divisibility}
+
+\putnam{2016}{A1}
+\begin{statement}
+% paste the statement of 2016 A1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\seeearlier{2019}{A1}
+
+\putnam{2015}{A2}
+\begin{statement}
+% paste the statement of 2015 A2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2023}{A2}
+\begin{statement}
+% paste the statement of 2023 A2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2010}{B4}
+\begin{statement}
+% paste the statement of 2010 B4 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\newpage
+
+\section{Pigeonhole}
+
+\putnam{2013}{A1}
+\begin{statement}
+% paste the statement of 2013 A1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2010}{A1}
+\begin{statement}
+% paste the statement of 2010 A1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2010}{B3}
+\begin{statement}
+% paste the statement of 2010 B3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2012}{B3}
+\begin{statement}
+% paste the statement of 2012 B3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\newpage
+
+\section{Auxiliary function with Rolle or MVT}
+
+\putnam{2015}{B1}
+\begin{statement}
+% paste the statement of 2015 B1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2022}{A1}
+\begin{statement}
+% paste the statement of 2022 A1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2023}{A3}
+\begin{statement}
+% paste the statement of 2023 A3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2014}{A5}
+\begin{statement}
+% paste the statement of 2014 A5 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\newpage
+
+\section{Roots of unity and complex numbers}
+
+\putnam{2018}{B2}
+\begin{statement}
+% paste the statement of 2018 B2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2013}{B2}
+\begin{statement}
+% paste the statement of 2013 B2 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2015}{A3}
+\begin{statement}
+% paste the statement of 2015 A3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\seeearlier{2019}{A3}
+
+\newpage
+
+\section{Integral symmetry, substitution, swapping sum and integral}
+
+\putnam{2016}{A3}
+\begin{statement}
+% paste the statement of 2016 A3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2020}{B3}
+\begin{statement}
+% paste the statement of 2020 B3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\seeearlier{2011}{A3}
+
+\putnam{2015}{B6}
+\begin{statement}
+% paste the statement of 2015 B6 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\newpage
+
+\section{Generating functions}
+
+\putnam{2022}{B1}
+\begin{statement}
+% paste the statement of 2022 B1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2020}{B1}
+\begin{statement}
+% paste the statement of 2020 B1 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2013}{A3}
+\begin{statement}
+% paste the statement of 2013 A3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2015}{B4}
+\begin{statement}
+% paste the statement of 2015 B4 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\newpage
+
+\section{Linearity of expectation}
+
+\putnam{2023}{B3}
+\begin{statement}
+% paste the statement of 2023 B3 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2016}{B4}
+\begin{statement}
+% paste the statement of 2016 B4 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2014}{A4}
+\begin{statement}
+% paste the statement of 2014 A4 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2020}{A4}
+\begin{statement}
+% paste the statement of 2020 A4 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{2022}{A4}
+\begin{statement}
+% paste the statement of 2022 A4 here
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\newpage
+
+\end{document}
