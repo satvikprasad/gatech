@@ -3,6 +3,8 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{iftex}
+\usepackage{tikz}
+\usetikzlibrary{calc}
 \ifPDFTeX
 \usepackage[T1]{fontenc}
 \usepackage[scaled]{helvet}        % Helvetica clone; Arial needs XeLaTeX/LuaLaTeX
@@ -14,6 +16,9 @@
 \fi
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage{amsmath,amssymb,amsthm}
+% Math operators set upright in the serif math font (not the sans text font)
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\area}{area}
 \usepackage{enumitem}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
 
@@ -51,55 +56,55 @@ then type your work below it.
   real numbers such that $a_1 = b_1 = 1$ and $b_n = b_{n-1} a_n - 2$ for
   $n=2,3,\dots$. Assume that the sequence $(b_j)$ is bounded. Prove that
   \[
-    S = \sum_{n=1}^\infty \frac{1}{a_1...a_n}
+    S = \sum_{n=1}^\infty \frac{1}{a_1 \cdots a_n}
   \]
   converges, and evaluate $S$.
 \end{statement}
 \begin{scratch}
   Rearranging to get a recurrence for $a_n$, we have
-  \begin{align*}
+  \[
     a_n = \dfrac{b_n + 2}{b_{n-1}} \Rightarrow \dfrac{1}{a_n} = \dfrac{b_{n-1}}{b_n + 2}
-  \end{align*}
+  \]
   for $n \geq 2$.
 
   Hence, we have
-  \begin{align*}
+  \[
     S = \sum_{n = 1}^{\infty} \prod_{i = 2}^{n} \dfrac{b_{i - 1}}{b_i + 2} = \sum_{n = 1}^{\infty} \dfrac{b_1}{b_n + 2} \prod_{i = 2}^{n - 1} \dfrac{b_{i}}{b_i + 2} = \sum_{n = 1}^{\infty} \dfrac{1}{b_n + 2} \prod_{i = 2}^{n - 1} \dfrac{b_i}{b_i + 2}.
-  \end{align*}
+  \]
 
   Define $P_n$ such that
-  \begin{align*}
+  \[
     P_n = \dfrac{1}{b_{n} + 2} \prod_{i = 2}^{n-1} \dfrac{b_i}{b_i + 2} = \dfrac{1}{b_{n} + 2} Q_n.
-  \end{align*}
+  \]
 
-  Then, let $Q_n := \prod_{i = 2}^{n - 1} \frac{b_i}{b_i + 2},$ meaning
-  \begin{align*}
+  Then, let $Q_n := \prod_{i = 2}^{n - 1} \frac{b_i}{b_i + 2}$, meaning
+  \[
     Q_n = Q_{n - 1} \dfrac{b_{n - 1}}{b_{n - 1} + 2} = \left(
       1 - \dfrac{2}{b_{n - 1} + 2}
     \right) Q_{n - 1} = Q_{n - 1} - 2P_{n - 1}.
-  \end{align*}
+  \]
 
   Therefore, rearranging yields
-  \begin{align*}
+  \[
     P_{n - 1} = \dfrac{Q_n - Q_{n - 1}}{2},
-  \end{align*}
+  \]
   suggesting we can telescope.
 \end{scratch}
 \begin{solution}
-  Rearranging our recurrence, we have for all $n \geq 2,$
-  \begin{align*}
+  Rearranging our recurrence, we have for all $n \geq 2$,
+  \[
     a_{n} = \dfrac{b_n + 2}{b_{n - 1}},
-  \end{align*}
+  \]
   meaning substituting (with $a_1 = 1$) yields for $S$ the following:
   \begin{align*}
     S = \sum_{n = 1}^{\infty} \prod_{i = 2}^{n} \dfrac{b_{i - 1}}{b_{i} + 2} &= 1 + \sum_{n = 2}^{\infty} \dfrac{\prod_{i = 1}^{n - 1} b_{i}}{\prod_{i = 2}^{n} b_i + 2} \\
     &= 1 + \dfrac{1}{b_{2} + 2} + \sum_{n = 3}^{\infty} \dfrac{1}{b_n + 2} \prod_{i = 2}^{n - 1} \dfrac{b_i}{b_i + 2}.
   \end{align*}
 
-  For $n \geq 3,$ define
-  \begin{align*}
+  For $n \geq 3$, define
+  \[
     P_n := \dfrac{1}{b_n + 2} Q_n,\quad Q_n := \prod_{i = 2}^{n - 1} \dfrac{b_i}{b_i + 2}.
-  \end{align*}
+  \]
 
   Splitting the last term of $Q_n$ for $n \geq 4$ yields
   \begin{align*}
@@ -107,35 +112,35 @@ then type your work below it.
     &= Q_{n - 1} - 2 P_{n - 1},
   \end{align*}
   implying for $n \geq 3$ we must have
-  \begin{align*}
+  \[
     P_{n} = \dfrac{1}{2}(Q_{n} - Q_{n + 1}).
-  \end{align*}
+  \]
 
   Therefore, for $n \geq 3$ we write our partial sum $S_n$ as
-  \begin{align*}
+  \[
     S_n = 1 + \dfrac{1}{b_2 + 2} + \dfrac{1}{2}\sum_{j = 3}^{n} Q_j - Q_{j + 1} = 1 + \dfrac{1}{b_2 + 2} + \dfrac{1}{2} (Q_3 - Q_{n + 1}).
-  \end{align*}
+  \]
 
   Now, to actually evaluate $S$ we have
-  \begin{align*}
+  \[
     S_n = \dfrac{3}{2} - \dfrac{1}{2} Q_{n + 1}.
-  \end{align*}
+  \]
 
-  For $k \geq 2,$ us look at each term
-  \begin{align*}
+  For $k \geq 2$, let us look at each term
+  \[
     \dfrac{b_k}{b_k + 2} = 1 - \dfrac{2}{b_k + 2}.
-  \end{align*}
-  Since $0 < b_k \leq M$ for some postive real $M,$ we know
-  \begin{align*}
+  \]
+  Since $0 < b_k \leq M$ for some positive real $M$, we know
+  \[
     \dfrac{b_k}{b_k + 2} \leq 1 - \dfrac{2}{M + 2} < 1,
-  \end{align*}
-  meaning $$0 < Q_n \leq \left(1 - \dfrac{2}{M + 2}\right)^{n - 2}.$$ By the squeze theorem,
-  \begin{align*}
+  \]
+  meaning \[0 < Q_n \leq \left(1 - \dfrac{2}{M + 2}\right)^{n - 2}.\] By the squeeze theorem,
+  \[
     \lim_{n \to \infty} Q_n = 0 \Rightarrow S = \lim_{n \to \infty} S_n = \dfrac{3}{2}
-  \end{align*}
+  \]
   as required.
 \end{solution}
-\takeaway{Since $a_n$ was free, could not solve for $b_n,$ and we had information for $b_n$ so we could translate from $a$-space to $b$-space and use bounded-ness there.
+\takeaway{Since $a_n$ was free, could not solve for $b_n$, and we had information for $b_n$ so we could translate from $a$-space to $b$-space and use boundedness there.
 
   An exact value can never use bounds.
 
@@ -156,44 +161,44 @@ then type your work below it.
 \end{statement}
 \begin{scratch}
   Let the partial sum $S_n$ for $n \geq 0$ be defined such that
-  \begin{align*}
+  \[
     S_n = \sum_{j = 0}^{n} x_j.
-  \end{align*}
+  \]
 
   Taking exponentials of both sides yields
-  \begin{align*}
+  \[
     e^{x_{n + 1}} = e^{x_n} - x_n \Rightarrow b_{n + 1} = b_n - \ln b_n,
-  \end{align*}
-  where $b_n = e^{x_n},$ or equivalently,
-  \begin{align*}
+  \]
+  where $b_n = e^{x_n}$, or equivalently,
+  \[
     \ln b_n = b_n - b_{n + 1}.
-  \end{align*}
+  \]
 
   Therefore, our sum $S_n$ telescopes, yielding
-  \begin{align*}
+  \[
     S_n = \sum_{j = 0}^{n} (b_j - b_{j + 1}) =b_0 - b_ {n +1 } = e - b_{n + 1}.
-  \end{align*}
+  \]
 
-  Trivially, the sequence $\{x_n\}$ is decreasing since $e^{x_n} - x_n < e^{x_n},$ meaning $x_{n + 1} < x_n.$ Since $\{x_n\}$ is decreasing, $\{b_n\} = \{e^{x_n}\}$ is decreasing too, since $f: \mathbb R \to \mathbb R$ defined by $f(x) = e^{x}$ is monotonically increasing.
+  Trivially, the sequence $\{x_n\}$ is decreasing since $e^{x_n} - x_n < e^{x_n}$, meaning $x_{n + 1} < x_n$. Since $\{x_n\}$ is decreasing, $\{b_n\} = \{e^{x_n}\}$ is decreasing too, since $f: \mathbb{R} \to \mathbb{R}$ defined by $f(x) = e^{x}$ is monotonically increasing.
 
-  Thus, it remains to prove $x_n$ (or $b_n$) is bounded below. The difference quotient satisfies $$\Delta b_n = b_{n +1} - b_n = -\ln b_n.$$
+  Thus, it remains to prove $x_n$ (or $b_n$) is bounded below. The difference quotient satisfies \[\Delta b_n = b_{n +1} - b_n = -\ln b_n.\]
 
-  We prove that the lower bound is $1.$ Consider the function $f: \mathbb (0, \infty] \to \mathbb R$ defined by
-  \begin{align*}
+  We prove that the lower bound is $1$. Consider the function $f: (0, \infty) \to \mathbb{R}$ defined by
+  \[
     f(x) = \ln x - (x - 1).
-  \end{align*}
+  \]
 
-  Differentiating, we have $f'(x) = 1/x - 1,$ which has a stationary point at $x = 1.$ For all $x > 1,$ $1/x < 1,$ meaning $f'(x) < 0.$ Therefore, $f(x) < f(1)$ for all $x > 1,$ meaning $f(x) < 0$ for all $x > 1.$
+  Differentiating, we have $f'(x) = 1/x - 1$, which has a stationary point at $x = 1$. For all $x > 1$, $1/x < 1$, meaning $f'(x) < 0$. Therefore, $f(x) < f(1)$ for all $x > 1$, meaning $f(x) < 0$ for all $x > 1$.
 
-  Hence, we conclude that $\ln x <  x - 1$ for all $x > 1.$ Now, let us prove that $b_n > 1$ for all $n \geq 0$ via induction. For our base case, $b_0  = e > 1$ as required. Now, assume for some integer $k \geq 0$ that $b_k > 1.$ Then, by the above, we know
-  \begin{align*}
+  Hence, we conclude that $\ln x <  x - 1$ for all $x > 1$. Now, let us prove that $b_n > 1$ for all $n \geq 0$ via induction. For our base case, $b_0  = e > 1$ as required. Now, assume for some integer $k \geq 0$ that $b_k > 1$. Then, by the above, we know
+  \[
     b_{k + 1} = b_k - \ln b_k > 1
-  \end{align*}
+  \]
   as required, concluding our inductive step.
 
-  Therefore, $b_n > 1$ for all $n \geq 0,$ meaning the sequence is monotonically decreasing and bounded below by $1,$ i.e., it must converge.
+  Therefore, $b_n > 1$ for all $n \geq 0$, meaning the sequence is monotonically decreasing and bounded below by $1$, i.e., it must converge.
 
-  Let this limit point be $L.$ Taking limits on both sides of $b_{n + 1} = b_n - \ln b_n$ yields $L = L - \ln L,$ meaning $L = 1.$ Therefore, $b_n \to 1^{+}$ as $n \to \infty,$ meaning $S = e - 1.$
+  Let this limit point be $L$. Taking limits on both sides of $b_{n + 1} = b_n - \ln b_n$ yields $L = L - \ln L$, meaning $L = 1$. Therefore, $b_n \to 1^{+}$ as $n \to \infty$, meaning $S = e - 1$.
 
 \end{scratch}
 \begin{solution}
@@ -281,36 +286,36 @@ then type your work below it.
 \end{statement}
 \begin{scratch}
   Rearranging, we need all ordered pairs of positive integers $(a, b)$ for which
-  \begin{align*}
+  \[
     2018(a + b) = 3ab \Rightarrow 3ab - 2018a - 2018b = 0.
-  \end{align*}
+  \]
 
   Factoring this into a product, we get
-  \begin{align*}
+  \[
     9ab - 6054a - 6054b = 0 \Rightarrow (3a - 2018)(3b - 2018) = 2018^2.
-  \end{align*}
+  \]
 
-  Prime factorising $2018,$ we have $2018 = 2 \cdot 1009,$ meaning we need
-  \begin{align*}
+  Prime factorising $2018$, we have $2018 = 2 \cdot 1009$, meaning we need
+  \[
     (3a - 2018)(3b - 2018) = 2^2 \cdot 1009^2.
-  \end{align*}
+  \]
 
-  Since $2018 \equiv 2 \pmod 3,$ we know $-2018 \equiv 1 \pmod 3,$ meaning we need each factor to $\equiv 1 \pmod 3.$ Since the equation is symmetric in $a, b,$ first force $a \leq b.$
+  Since $2018 \equiv 2 \pmod 3$, we know $-2018 \equiv 1 \pmod 3$, meaning we need each factor to $\equiv 1 \pmod 3$. Since the equation is symmetric in $a, b$, first force $a \leq b$.
 
-  Hence, the possible divisors we have are $1, 4, 1009.$ First, enumerating cases for where $3a - 2018$ is positive.
+  Hence, the possible divisors we have are $1, 4, 1009$. First, enumerating cases for where $3a - 2018$ is positive.
 
   \begin{enumerate}
     \item
-      Then, in the case where $3a - 2018 = 1,$ $3b - 2018 = 2^2 \cdot 1009^2,$ we know $a = 673,$ and $b = 2018 \cdot 673,$ producing solution $(673, 673 \cdot 2018).$
+      Then, in the case where $3a - 2018 = 1$, $3b - 2018 = 2^2 \cdot 1009^2$, we know $a = 673$, and $b = 2018 \cdot 673$, producing solution $(673, 673 \cdot 2018)$.
 
-    \item In the case where $3a - 2018 = 4,$ $3b - 2018 = 1009^2,$ meaning $b = 1009(1009 + 2) / 3 = 1009 \cdot 337,$ producing solution $(674, 1009 \cdot 337).$
+    \item In the case where $3a - 2018 = 4$, $3b - 2018 = 1009^2$, meaning $b = 1009(1009 + 2) / 3 = 1009 \cdot 337$, producing solution $(674, 1009 \cdot 337)$.
 
-    \item In the case where $3a - 2018 = 1009,$ we know $a = 1009,$ and $3b - 2018 = 4 \cdot 1009,$ meaning $b = 2 \cdot 1009,$ producing solution pair $(1009, 2 \cdot 1009).$
+    \item In the case where $3a - 2018 = 1009$, we know $a = 1009$, and $3b - 2018 = 4 \cdot 1009$, meaning $b = 2 \cdot 1009$, producing solution pair $(1009, 2 \cdot 1009)$.
   \end{enumerate}
 
-  Otherwise, when $3a - 2018 < 0,$ we have $a < 2018 / 3 < 2019 / 3 = 673,$ and $3b - 2018 < 0$ meaning $b < 673.$ In this case, $1/a + 1/b > 2/673 = 6 / 2019 > 3 / 2018,$ which means we can only have positive divisors.
+  Otherwise, when $3a - 2018 < 0$, we have $a < 2018 / 3 < 2019 / 3 = 673$, and $3b - 2018 < 0$ meaning $b < 673$. In this case, $1/a + 1/b > 2/673 = 6 / 2019 > 3 / 2018$, which means we can only have positive divisors.
 
-  Therefore, by symmetry the solution set is $\{(673, 673 \cdot 2018), (673 \cdot 2018, 673), (674, 1009 \cdot 337), (1009 \cdot 337, 674), (1009, 2 \cdot 1009), (2 \cdot 1009, 1009)\}.$
+  Therefore, by symmetry the solution set is $\{(673, 673 \cdot 2018), (673 \cdot 2018, 673), (674, 1009 \cdot 337), (1009 \cdot 337, 674), (1009, 2 \cdot 1009), (2 \cdot 1009, 1009)\}$.
 \end{scratch}
 \begin{solution}
 
@@ -402,38 +407,38 @@ then type your work below it.
   For a positive integer $n$, let $f_n(x) = \cos(x) \cos(2x) \cos(3x) \cdots \cos(nx)$. Find the smallest $n$ such that $|f_n''(0)| > 2023$.
 \end{statement}
 \begin{scratch}
-  For $0 \leq |nx| < \pi/2,$ we know $f_n(x) > 0.$ Let us restrict the domain of $f_n$ to the interval $(-\frac{\pi}{2n}, \frac{\pi}{2n}),$ and proceed to take the logarithm, yielding
-  \begin{align*}
+  For $0 \leq |nx| < \pi/2$, we know $f_n(x) > 0$. Let us restrict the domain of $f_n$ to the interval $(-\frac{\pi}{2n}, \frac{\pi}{2n})$, and proceed to take the logarithm, yielding
+  \[
     \ln f_n(x) = \sum_{j = 1}^{n} \ln \cos (jx).
-  \end{align*}
+  \]
 
   Differentiating therefore yields
-  \begin{align*}
+  \[
     \dfrac{f_n'(x)}{f_n(x)} = \sum_{j = 1}^{n} \dfrac{- j \sin (jx)}{\cos (jx)},
-  \end{align*}
+  \]
   meaning
-  \begin{align*}
+  \[
     f_n'(x) = \sum_{j = 1}^{n} -j \dfrac{\sin (jx)}{\cos(jx)} \underbrace{\prod_{i = 1}^{n} \cos(ix)}_{f_n(x)}
-  \end{align*}
-  around the neighborhood $(-\pi/2n, \pi/2n).$ Therefore, the product rule yields
-  \begin{align*}
+  \]
+  around the neighborhood $(-\pi/2n, \pi/2n)$. Therefore, the product rule yields
+  \[
     f_n''(x) = -\sum_{j = 1}^{n} \left \{ j \dfrac{d}{dx} \left[ \dfrac{\sin(jx)}{\cos(jx)} \right] f_n(x) + j \dfrac{\sin(jx)}{\cos(jx)} f_n'(x) \right\}.
-  \end{align*}
+  \]
 
-  Evaluating at $x = 0,$ we get
-  \begin{align*}
+  Evaluating at $x = 0$, we get
+  \[
     f_n''(0) = - \sum_{j = 1}^{n} j^2 = - \dfrac{n(n+1)(2n+1)}{6}.
-  \end{align*}
+  \]
 
   Therefore, we need to find the smallest $n$ such that
-  \begin{align*}
+  \[
     n(n+1)(2n+1) > 6 \cdot 2023.
-  \end{align*}
+  \]
 
-  We know $n(n+1)(2n+1) < 2(n+1)^3,$ meaning this $n$ will satisfy
-  \begin{align*}
+  We know $n(n+1)(2n+1) < 2(n+1)^3$, meaning this $n$ will satisfy
+  \[
     2(n+1)^3 > 6 \cdot 2023 \Rightarrow (n+1)^3 > 4046.
-  \end{align*}
+  \]
 \end{scratch}
 \begin{solution}
 
@@ -516,48 +521,48 @@ then type your work below it.
   \[
     \mathcal{P} = \left\{ \left.
       \begin{pmatrix} a \\ b
-    \end{pmatrix} \right| 0 \leq a \leq 2, 0 \leq b \leq 100, \mbox{ and } a,b \in \mathbb{Z} \right\}.
+    \end{pmatrix} \right| 0 \leq a \leq 2, 0 \leq b \leq 100, \text{ and } a,b \in \mathbb{Z} \right\}.
   \]
   Find all $\mathbf{v} \in \mathcal{P}$ such that the set $\mathcal{P} \setminus \{ \mathbf{v} \}$ obtained by omitting
   vector $\mathbf{v}$ from $\mathcal{P}$ can be partitioned into two sets of equal size and equal sum.
 \end{statement}
 \begin{scratch}
-  We want to be able to partition $\mathcal P \setminus \{v\},$ where $v = (v_1, v_2) \in \mathcal P$ into two sets of equal size and equal sum.
+  We want to be able to partition $\mathcal P \setminus \{v\}$, where $v = (v_1, v_2) \in \mathcal P$ into two sets of equal size and equal sum.
 
   The sum over $\mathcal P$ satisfies
-  \begin{align*}
+  \[
     S= (3 \cdot 101, 50 \cdot 101 \cdot 3) = (303, 15150),
-  \end{align*}
+  \]
   meaning our two sets of size $151$ must have sum
-  \begin{align*}
+  \[
     (303/2 - v_1/2, 7575 - v_2 / 2).
-  \end{align*}
-  Since the sum of both partitions must be integral, we know $v_1$ must be odd, and $v_2$ must be even. Hence, $v_1 = 1.$ Therefore, if $v = (1, 2k),$ each partition must have sum
-  \begin{align*}
+  \]
+  Since the sum of both partitions must be integral, we know $v_1$ must be odd, and $v_2$ must be even. Hence, $v_1 = 1$. Therefore, if $v = (1, 2k)$, each partition must have sum
+  \[
     (151, 7575 - k),
-  \end{align*}
-  where $0 \leq k \leq 50.$
+  \]
+  where $0 \leq k \leq 50$.
 
-  After selecting this $v,$ we have $100$ vectors left with first coordinate $1.$
+  After selecting this $v$, we have $100$ vectors left with first coordinate $1$.
 
-  Pairing $(0, b)$ with $(0, 100 - b),$ for $i \in \{0, 1\}$ we can construct sets
-  \begin{align*}
+  Pairing $(0, b)$ with $(0, 100 - b)$, for $i \in \{0, 1\}$ we can construct sets
+  \[
     A_i = \{(0, b), (0, 100 - b), (2, b),  (2, 100 - b) : 0 \leq b < 50, \ b \equiv i \mod 2\},
-  \end{align*}
-  with sum $S = (100, 5000).$ It remains to allocate $(0, 50),$ $(2, 50)$ and $(1, x)$ for $x \in \{0, \ldots, 100\} \setminus \{v\}.$
+  \]
+  with sum $S = (100, 5000)$. It remains to allocate $(0, 50)$, $(2, 50)$ and $(1, x)$ for $x \in \{0, \ldots, 100\} \setminus \{v\}$.
 
-  Assign $(0, 50)$ to $A_0$ and $(2, 50)$ to $A_1,$ meaning we still need $51$ in the first coordinate, and $2525 - k $ in the second coordinate for $A_0,$ and $49$ in the first coordinate, and $2525 - k$ in the second. This is impossible if we assign equal numbers of vectors.
+  Assign $(0, 50)$ to $A_0$ and $(2, 50)$ to $A_1$, meaning we still need $51$ in the first coordinate, and $2525 - k $ in the second coordinate for $A_0$, and $49$ in the first coordinate, and $2525 - k$ in the second. This is impossible if we assign equal numbers of vectors.
 
-  Thus, assign both $(0, 50)$ and $(2, 50)$ to $A_0,$ meaning we need $2475 - k$ in the second coordinate (from 49 vectors) for $A_0,$ and $2575 - k$ in the second coordinate for $A_1$ (from 51 vectors). Thus, our problem reduces to selecting a set of $49$ elements from $$\{0, 1, \ldots, 100\} \setminus \{2k\}$$ with sum $2475 - k.$
+  Thus, assign both $(0, 50)$ and $(2, 50)$ to $A_0$, meaning we need $2475 - k$ in the second coordinate (from 49 vectors) for $A_0$, and $2575 - k$ in the second coordinate for $A_1$ (from 51 vectors). Thus, our problem reduces to selecting a set of $49$ elements from \[\{0, 1, \ldots, 100\} \setminus \{2k\}\] with sum $2475 - k$.
 
   \begin{enumerate}
     \item If $k = 50$
 
-    \item Otherwise, WLOG assume $k > 25.$ For $0 \leq b < 50,$ $b \neq 100 - 2k,$ we can construct $49$ pairs $(0, 100 - b)$ that sum to $100,$ and a pair $(100 - 2k, 50)$ that sums to $150 - 2k.$
+    \item Otherwise, WLOG assume $k > 25$. For $0 \leq b < 50$, $b \neq 100 - 2k$, we can construct $49$ pairs $(0, 100 - b)$ that sum to $100$, and a pair $(100 - 2k, 50)$ that sums to $150 - 2k$.
 
-      Distribute $24$ pairs that sum to $100$ each to $A_0$ and $A_1,$  leaving pair $(75 -k, 25 + k)$ alone, meaning we have a remaining sum of $75 - k$ and $175 - k$ from $1$ and $3$ respectively.
+      Distribute $24$ pairs that sum to $100$ each to $A_0$ and $A_1$,  leaving pair $(75 -k, 25 + k)$ alone, meaning we have a remaining sum of $75 - k$ and $175 - k$ from $1$ and $3$ respectively.
 
-      then, allocate $75 - k$ to $A_0,$ and $\{25 + k, 100 - 2k, 50\}$ to $A_1,$ concluding the construction.
+      then, allocate $75 - k$ to $A_0$, and $\{25 + k, 100 - 2k, 50\}$ to $A_1$, concluding the construction.
   \end{enumerate}
 
 \end{scratch}
@@ -678,10 +683,10 @@ then type your work below it.
     |a_1 \cdot a_1^{m - 1} + a_2 \cdot a_2^{m-1} + \ldots|^2 &\leq (a_1^{2} + a_2^2 + \ldots) \cdot (a_1^{2(m - 1)} + a_2^{2(m-1)} + \ldots),
   \end{align*}
   requiring $m^2 \leq 4(m-1)$ by our assumption. Therefore, we need
-  \begin{align*}
+  \[
     (m-2)^2 \leq 0
-  \end{align*}
-  for all $m \geq 2,$ i.e., $m = 2$ for all $m \geq 2,$ which is a contradiction. Therefore, no such infinite sequence can exist.
+  \]
+  for all $m \geq 2$, i.e., $m = 2$ for all $m \geq 2$, which is a contradiction. Therefore, no such infinite sequence can exist.
 \end{solution}
 \takeaway{Disproving easier than proving, so lean on that direction. Don't use AM-GM when not strictly non-negative. Cauchy-Scwhwartz holds for infinite series.}
 
@@ -754,9 +759,44 @@ then type your work below it.
 
 \end{scratch}
 \begin{solution}
+  Let $\Delta PQR$ be the triangle with vertices in $S$ with maximum area $A < 1$.
 
+  \begin{center}
+    \begin{tikzpicture}[scale=1.1]
+      % the maximal triangle
+      \coordinate (Q) at (0,0);
+      \coordinate (R) at (4,0.6);
+      \coordinate (P) at (2.8,2.6);
+      % outer triangle: through each vertex, parallel to the opposite side
+      \coordinate (P') at ($(Q)+(R)-(P)$);
+      \coordinate (Q') at ($(P)+(R)-(Q)$);
+      \coordinate (R') at ($(P)+(Q)-(R)$);
+
+      \draw[red!75!black, thick] (P') -- (Q') -- (R') -- cycle;
+      \draw[very thick] (P) -- (Q) -- (R) -- cycle;
+      % height from P to QR
+      \draw[blue, densely dotted, thick] (P) -- ($(Q)!(P)!(R)$);
+
+      \foreach \pt/\pos in {P/above, Q/left, R/right}
+      \fill (\pt) circle (1.5pt) node[\pos=2pt] {$\pt$};
+      \foreach \pt/\pos in {P'/below, Q'/right, R'/left}
+      \fill[red!75!black] (\pt) circle (1.5pt) node[\pos=2pt, red!75!black] {$\pt$};
+
+      \node at ($(P)!0.62!($(Q)!0.5!(R)$) + (-0.45,0)$) {$A$};
+    \end{tikzpicture}
+  \end{center}
+
+  Then, for every edge in $\Delta PQR$, construct a parallel line intersecting the opposite vertex.
+
+  Assume there is a point $p \in S$ that lies outside the triangle constructed by these three lines. Let the closest line to $p$ be $\ell$ (i.e., minimizes $\dist(p, \ell)$). Then, the side $\beta$ that is parallel to $\ell$ along with this vertex $p$ can construct a new triangle, call it $\Delta Bp$.
+
+  WLOG, let $B = PQ$ and $\ell$ intersect $R$. Then, $\dist(p, PQ) = \dist(R, PQ) + \dist(p, \ell)$ since $\ell$ and $PQ$ are parallel, meaning $\dist(p, PQ) > \dist(R, PQ)$ ($\dist(p, \ell) > 0$ since $p$ outside triangle).
+
+  Therefore, $\area(\Delta PQp) = \frac{1}{2}|PQ| \dist(p, PQ) > \frac{1}{2}|PQ| \dist(R, PQ) = \area(\Delta PQR)$, contradicting the maximality of $\Delta PQp$.
+
+  Hence, all points $p$ are contained within the triangle $\Delta P'Q'R'$. Construct three parallelograms, use the fact that opposite angles are equal, proving that 4 triangles are congruent. (SAS)
 \end{solution}
-\takeaway{}
+\takeaway{Weird geometry with finite sets, try extremal principle. Simple area checks over weird shit.}
 
 \putnam{2013}{A2}
 \begin{statement}
@@ -828,10 +868,40 @@ then type your work below it.
   for $1 \leq i,j \leq n$. Compute $\det(A)$.
 \end{statement}
 \begin{scratch}
+  Looks something like
+  \begin{align*}
+    \begin{pmatrix}
+      1 & 1 & 1 & 1 \\
+      1 & 1/2 & 1/2 & 1/2 \\
+      1 & 1/2 & 1/3 & 1/3 \\
+      1 & 1/2 & 1/3 & 1/4
+    \end{pmatrix}.
+  \end{align*}
 
+  Left multiply $A$ with the matrix $T$ defined by $T_{11} = 1, T_{1j} = 0$ for all $2 \leq j \leq n$. Otherwise, define \[
+    T_{ij} =
+    \begin{cases}
+      1 & i = j \\
+      -1 & i = j - 1 \\
+      0 & \text{otherwise}
+    \end{cases}.
+  \]
+
+  The determinant of this matrix $T$ is $1$, since $T$ is lower-triangular (determinant is the diagonal). Therefore, $\det TA = \det A$, meaning we can instead compute $\det TA$. Looking row-wise, for $i \geq 2$ we have
+  \[
+    (TA)_{i j} = A_{i j } - A_{(i - 1) j} = \dfrac{1}{\min(i, j)} - \dfrac{1}{\min(i - 1, j)}.
+  \]
+
+  Additionally, for $i = 1$ we have $(TA)_{1j} = A_{1j}$.
+
+  If $i \geq 2$ and $j \leq i - 1$, $(TA)_{ij} = 0$, meaning $TA$ is upper-triangular. Hence, we can simply multiply the diagonal entries, i.e.,
+  \begin{align*}
+    \det A = \prod_{i = 2}^{n} \left(\dfrac{1}{\min(i, i)} - \dfrac{1}{\min(i - 1, i)} \right) = \prod_{i = 2}^{n} \dfrac{1}{i} - \dfrac{1}{i - 1} &= (-1)^{n - 1}\prod_{i = 2}^{n} \dfrac{1}{i(i - 1)} \\.
+    &= (-1)^{n - 1} \dfrac{1}{n! (n-1)!}
+  \end{align*}
+  as required.
 \end{scratch}
 \begin{solution}
-
 \end{solution}
 \takeaway{}
 
@@ -841,8 +911,8 @@ then type your work below it.
   $M$ be the $(2^n-1) \times (2^n-1)$ matrix whose $(i,j)$ entry is
   \[
     m_{ij} =
-    \begin{cases} 0 & \mbox{if }S_i \cap S_j = \emptyset; \\
-      1 & \mbox{otherwise.}
+    \begin{cases} 0 & \text{if }S_i \cap S_j = \emptyset; \\
+      1 & \text{otherwise.}
     \end{cases}
   \]
   Calculate the determinant of $M$.
