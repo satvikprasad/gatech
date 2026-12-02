@@ -49,6 +49,13 @@
 \DeclareMathOperator{\CovOp}{Cov}
 \DeclareMathOperator{\CorrOp}{Corr}
 
+% Linear algebra
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\Span}{span}          % \span is a TeX primitive used by alignments
+% \null prints "null" in math mode; keeps LaTeX's empty-box meaning in text mode
+\let\latexnull\null
+\DeclareRobustCommand{\null}{\ifmmode\operatorname{null}\else\latexnull\fi}
+
 \renewcommand{\P}[1]{\mathbb{P}\left(#1\right)}        % \P{A}
 \newcommand{\E}[1]{\EOp\left[#1\right]}                % \E{X}
 \newcommand{\Var}[1]{\VarOp\left(#1\right)}            % \Var{X}

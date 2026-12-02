@@ -103,10 +103,10 @@
 
   \item[8] We have square matrices $A, B.$ We proceed by showing that
     $$
-    \dim \ker (I - AB) > 0 \Leftrightarrow \dim \ker (I - BA) > 0.
+    \dim \null (I - AB) > 0 \Leftrightarrow \dim \null (I - BA) > 0.
     $$
 
-    If $\dim \ker (I - AB) > 0,$ there is some non-zero $v$ such that
+    If $\dim \null (I - AB) > 0,$ there is some non-zero $v$ such that
     $$
     v - ABv = 0 \Rightarrow ABv = v.
     $$
@@ -116,11 +116,11 @@
     $$
     (I - BA) u = 0.
     $$
-    If $v \in \ker B,$ then $v - ABv = v = 0,$ implying $v = 0.$
-    Therefore, $\ker B = \{0\}.$ Since $v \neq 0,$ $u = Bv \neq 0,$
-    meaning $\dim \ker (I - BA) > 0.$
+    If $v \in \null B,$ then $v - ABv = v = 0,$ implying $v = 0.$
+    Therefore, $\null B = \{0\}.$ Since $v \neq 0,$ $u = Bv \neq 0,$
+    meaning $\dim \null (I - BA) > 0.$
 
-    Conversely, if $\dim \ker (I - BA) > 0,$ then there is some $v
+    Conversely, if $\dim \null (I - BA) > 0,$ then there is some $v
     \neq 0$ such that
     $$
     v - BAv = 0 \Rightarrow BAv = v.
@@ -128,12 +128,12 @@
     Then, multiplying both sides by $A,$ we get $$
     AB(Av) =Av \Rightarrow AB u = u,
     $$
-    where $u = Bv.$ By a similar argument, $\ker A = \{0\},$ meaning
-    $u \neq 0,$ and hence $\dim \ker (I - AB) > 0.$
+    where $u = Bv.$ By a similar argument, $\null A = \{0\},$ meaning
+    $u \neq 0,$ and hence $\dim \null (I - AB) > 0.$
 
     By contraposition,
     $$
-    \dim \ker (I - AB) = 0 \Leftrightarrow \dim \ker (I - BA) = 0,
+    \dim \null (I - AB) = 0 \Leftrightarrow \dim \null (I - BA) = 0,
     $$
     meaning $I - AB$ is invertible iff $I - BA$ is invertible.
 
@@ -251,19 +251,19 @@
     $$
 
     Then, we have $$
-    \dim \ker \left(\sin A- \mu I\right) > 0.
+    \dim \null \left(\sin A- \mu I\right) > 0.
     $$
 
-    For some $v \in \ker (\sin A - I),$ we know $$(\sin A)  \cdot A v
+    For some $v \in \null (\sin A - I),$ we know $$(\sin A)  \cdot A v
     = A \cdot  (\sin A) v = A (0) = 0,$$
-    meaning $Av  \in \ker(\sin A - \mu I),$ and hence $\ker (\sin A -
-    \mu I)$ is invariant under $A.$ Then, consider some $u \in \ker
+    meaning $Av  \in \null(\sin A - \mu I),$ and hence $\null (\sin A -
+    \mu I)$ is invariant under $A.$ Then, consider some $u \in \null
     (\sin A - \mu I)$ that is non-zero. This means
     $$
     (\sin A ) \cdot u = \mu  u.
     $$
 
-    Since $\dim \ker (\sin A - \mu I) >0,$ this subspace is either
+    Since $\dim \null (\sin A - \mu I) >0,$ this subspace is either
     $1$-dimensional, or $2$-dimensional.
 
     \begin{enumerate}
@@ -272,7 +272,7 @@
         \mu u,$ meaning $\mu = \sin \lambda.$ Hence, there is some
         eigenvalue $\lambda$ of $A$ such that $\sin \lambda = \mu.$
 
-      \item Otherwise, $\text{range}(\sin A - \mu I) = \{0\}$ by
+      \item Otherwise, $\range(\sin A - \mu I) = \{0\}$ by
         rank-nullity, meaning $\sin A = \mu I.$ However, our specific
         $\sin A$ is not a scalar multiple of the identity, meaning
         this is false.

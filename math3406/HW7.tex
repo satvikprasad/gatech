@@ -42,7 +42,7 @@
     \begin{enumerate}
       \item Assume that $T: V \to W$ is injective, meaning $\dim
         \text{null}\, T = 0,$ or equivalently, $\dim V = \dim
-        \text{range}\, T.$ Then, $T'(\varphi) = \varphi \circ T$ for
+        \range T.$ Then, $T'(\varphi) = \varphi \circ T$ for
         all $\varphi \in W'.$ Then, consider any map $\psi \in V'$.
         Let $V$ have basis $v_1, v_2, \ldots, v_n.$ Since $T$ is
         injective, $T(v_1), T(v_2), \ldots, T(v_n)$ are also linearly
@@ -67,7 +67,7 @@
         Hence, $$
         \varphi(T(v)) = \psi(T(v))
         $$
-        for all $v \in V.$ Since $T$ is surjective, $\text{range}\, T
+        for all $v \in V.$ Since $T$ is surjective, $\range T
         = W,$ meaning for all $w \in W$ there is some $v_0$ such that
         $T(v_0) = w.$ Hence, for all $w,$ $\varphi(w) = \psi(w),$
         meaning $\varphi = \psi$ as required, since functionals are
@@ -184,7 +184,7 @@
         $$
         (\Lambda(v))(\varphi) = 0 = \varphi(v),
         $$
-        meaning $v \in \ker \varphi$ for all such $\varphi.$ Then,
+        meaning $v \in \null \varphi$ for all such $\varphi.$ Then,
         for the sake of contradiction assume $v \neq 0.$ Then, all
         linear functionals $\varphi \in V'$ must have $\varphi(v) =0.$
 
@@ -195,16 +195,16 @@
         \varphi(v) = 1, \varphi(v_k) = 0.
         $$
         This is a contradiction, since $\varphi(v) = 0$ for all $v
-        \in V,$ and thus $v = 0.$ Thus, $\ker \Lambda = 0,$ and by rank-nullity,
+        \in V,$ and thus $v = 0.$ Thus, $\null \Lambda = 0,$ and by rank-nullity,
         $$
-        \dim V'' = \dim V= 0 + \dim \text{range} \ \Lambda = \dim
-        \text{range} \ \Lambda.
+        \dim V'' = \dim V= 0 + \dim \range \Lambda = \dim
+        \range \Lambda.
         $$
         Thus, $\Lambda$ is an isomorphism.
 
-        Otherwise, if $\dim V = 0,$ then $\dim V'' = 0  = \dim \ker
-        \Lambda + \dim \text{range}\  \Lambda.$ Since $\dim \cdot
-        \geq 0,$ we have $\dim \text{range} \ \Lambda = 0 = \dim V,$
+        Otherwise, if $\dim V = 0,$ then $\dim V'' = 0  = \dim \null
+        \Lambda + \dim \range \Lambda.$ Since $\dim \cdot
+        \geq 0,$ we have $\dim \range \Lambda = 0 = \dim V,$
         meaning $\Lambda$ is till an isomorphism.
     \end{enumerate}
 
@@ -231,9 +231,9 @@
         $$
         since any functional $x \in \mathcal L(V/U, \mathbb F)$ must
         satisfy $\varphi(U) = 0.$ Hence, $\pi'(\varphi) \in U^{0}$
-        for any $\varphi \in (V/U)',$ and thus $\text{range}\ \pi' = U^{0}.$
+        for any $\varphi \in (V/U)',$ and thus $\range \pi' = U^{0}.$
 
-      \item Since $\pi'$ is injective, and $\text{range} \ \pi' =
+      \item Since $\pi'$ is injective, and $\range \pi' =
         U^{0},$ then if we restrict the codomain of $\pi'$ to
         $U^{0},$ it must be an isomorphism between the two spaces.
     \end{enumerate}

@@ -33,17 +33,17 @@
     by the linearity of $S, T.$ \qed
 
   \item Assume there is some $T \in \mathcal L(\mathbb R^5)$ such
-    that $\text{null}(T) = \text{range}(T).$ Then, by the fundamental
+    that $\text{null}(T) = \range(T).$ Then, by the fundamental
     theorem of linear maps,
     $$
-    \dim \mathbb R^5 = \dim \text{null}(T) + \dim \text{range}(T),
+    \dim \mathbb R^5 = \dim \text{null}(T) + \dim \range(T),
     $$
     or equivalently,
     $$
     5 = 2\dim \text{null}(T),
     $$
     meaning $5$ is even. However, this is a contradiction, and hence
-    $\null(T) \neq \text{range}(T)$ for all linear maps $T \in
+    $\null(T) \neq \range(T)$ for all linear maps $T \in
     \mathcal L(\mathbb R^5).$ \qed
 
   \item Consider an arbitrary polynomial $p \in \mathcal P(\mathbb
@@ -77,10 +77,10 @@
     meaning $\text{null}\ T = \{p: p = \mu, \mu \in \mathbb R\},$
     with dimension $0.$ Hence, by the fundamental theorem of linear maps,
     $$
-    n + 2=\dim \mathcal P_{n + 1}(\mathbb R) = 1 + \dim\text{range}(T),
+    n + 2=\dim \mathcal P_{n + 1}(\mathbb R) = 1 + \dim\range(T),
     $$
     meaning $$
-    \dim \text{range}(T) = n + 1 = \dim \mathbb P_n(\mathbb R).
+    \dim \range(T) = n + 1 = \dim \mathbb P_n(\mathbb R).
     $$
     Since the dimension of the range of $T$ is equal to its codomain,
     $T$ must be surjective. Thus, for all $p \in \mathcal
@@ -93,14 +93,14 @@
   \item Assume that we have $T \in \mathcal L(V, W)$ for finite
     dimensional vector spaces $V, W$ and that for some choice of
     basis for $V, W,$ the matrix $\mathcal M(T)$ has less than $\dim
-    \text{range}(T)$ non-zero entries.
+    \range(T)$ non-zero entries.
 
-    Then, $\mathcal M(T)$ must have less than $\dim \text{range}(T)$
+    Then, $\mathcal M(T)$ must have less than $\dim \range(T)$
     non-zero columns, meaning the dimension of $\dim
-    \text{col}(\mathcal M(T)) < \dim \text{range}(T),$ since none of
+    \text{col}(\mathcal M(T)) < \dim \range(T),$ since none of
     the bases can be $0.$
 
-    However, since $\dim \text{range}(T) = \dim \text{col}(\mathcal
+    However, since $\dim \range(T) = \dim \text{col}(\mathcal
     M(T)),$ this is a contradiction. \qed
 
   \item Assume we have some finite dimensional vector space $V,$ with

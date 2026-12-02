@@ -11,7 +11,7 @@
     $$
     \beta = \{v_1, \ldots, v_n, u_1, \ldots, u_m\},
     $$
-    and $v_1, \ldots, v_n$ is a basis for $\ker T,$ because $\ker T$
+    and $v_1, \ldots, v_n$ is a basis for $\null T,$ because $\null T$
     is a subspace of $V.$ Then, let $U = \text{span} \{ u_1, \ldots, u_m\},$ and
     define $T|_U : U \to W$ such that
     $$
@@ -21,7 +21,7 @@
     Because $T$ is surjective, for all $w \in W,$ there exists some
     $u \in V$ such that $Tv = w.$ We can write $v = \lambda_1 v_1 +
     \ldots + \lambda v_n + \mu_1 u_1 + \ldots + \mu_m u_m$ by the
-    definition of a basis. Since $v_k \in \ker T,$
+    definition of a basis. Since $v_k \in \null T,$
     $$
     T(v) = T(\underbrace{\mu_1 u_1 + \ldots + \mu_m u_m}_{u}) = w,
     $$
@@ -31,8 +31,8 @@
     Additionally, assume $T|_U(u) = 0$ for some $0 \neq 0.$ Then,
     $T(\lambda_1u_1 + \ldots + \lambda_m u_m) = 0$ for some
     non-trivial $\lambda_1, \ldots, \lambda_m,$ and this vector $u
-    \in \ker T.$ However, it lies outside the span of $v_1, \ldots,
-    v_n,$ and thus $u \not \in \ker T.$ Thus, we derive a
+    \in \null T.$ However, it lies outside the span of $v_1, \ldots,
+    v_n,$ and thus $u \not \in \null T.$ Thus, we derive a
     contradiction, meaning $T(u) = 0$ implies $u = 0.$ Hence, $T|_U$
     is injective.
 
@@ -44,7 +44,7 @@
     Assume that $T$ is not injective, meaning there is some $v \in V
     \setminus \{0\}$ such that $Tv = 0,$ meaning $(ST)v = 0,$ meaning
     $ST$ is not injective, yielding a contradiction. By rank-nullity,
-    we know $\dim V = 0 + \dim \text{range} \ T,$ and hence $T$ is
+    we know $\dim V = 0 + \dim \range T,$ and hence $T$ is
     also surjective.
 
     Additionally, since $ST$ is surjective, for all $w$ there exists
@@ -77,7 +77,7 @@
     \varphi (v) = \lambda.
     $$
     Assume $\varphi(v) = 0,$ meaning $v = u$ and hence $v \in U.$
-    Thus, $\ker \varphi = U.$ Additionally, $$\varphi(v + w) =
+    Thus, $\null \varphi = U.$ Additionally, $$\varphi(v + w) =
     \varphi(u_v + \lambda_v v_1 + u_w + \lambda_w v_1) = \varphi(u_v
     + u_w + (\lambda_v + \lambda_w)v_1) = \lambda_v + \lambda_w$$
     and
@@ -98,7 +98,7 @@
     $$
     \varphi(v) = 0,
     $$
-    with $\ker \varphi = V = U.$
+    with $\null \varphi = V = U.$
 
     In either case, we can construct such a $\varphi.$ \qed
 
@@ -112,14 +112,14 @@
     Then, $T(\lambda u) = \lambda T(u) = \lambda S(U).$ But we have
     $\lambda u \in U,$a meaning $\lambda S(U) = S(U)$ for any
     $\lambda \in \mathbb F,$ forcing $S(U)= 0.$ Hence, for any $u \in
-    U,$ $Tu = 0,$ meaning $u \in \ker T,$ and hence $U \subseteq \ker T.$
+    U,$ $Tu = 0,$ meaning $u \in \null T,$ and hence $U \subseteq \null T.$
 
-    For the reverse direction, assume $U \subseteq \ker T.$ Assume
+    For the reverse direction, assume $U \subseteq \null T.$ Assume
     for the sake of contradiction that
     $$
     v + U = v' + u
     $$
-    for some $v \neq v'.$ Then, $v - v' = U \subseteq \ker T,$
+    for some $v \neq v'.$ Then, $v - v' = U \subseteq \null T,$
     meaning $T(v - v') = 0,$ and hence $T(v) = T(v').$
 
     Thus, define $S \in \mathcal L(V/U, W)$ such that
@@ -127,12 +127,12 @@
     S(v + U) = T(v),
     $$
     since it is guaranteed to be a function, yielding $T(v) = S\pi v$
-    for all $v.$ Thus, if $U \subseteq \ker T,$ we have $T = S \circ
+    for all $v.$ Thus, if $U \subseteq \null T,$ we have $T = S \circ
     \pi$ as required. \qed
 
-  \item First, let us suppose that $\ker \varphi \subseteq \ker
+  \item First, let us suppose that $\null \varphi \subseteq \null
     \beta.$ Then, for any $v \in V$ with $\varphi(v) = 0,$ we have
-    $\beta(v) = 0.$ Thus, trivially, for all $v \in \ker \varphi,$
+    $\beta(v) = 0.$ Thus, trivially, for all $v \in \null \varphi,$
     \begin{align}
       \beta(v)  = c\varphi(v) \label{null_case}
     \end{align}
@@ -147,8 +147,8 @@
     $$
     \varphi(x) = \varphi(w) \varphi(v) - \varphi(v) \varphi(w) = 0,
     $$
-    meaning $x \in \ker \varphi.$ Since $\ker \varphi \subseteq \ker
-    \beta,$ $x \in \ker \beta,$ and thus
+    meaning $x \in \null \varphi.$ Since $\null \varphi \subseteq \null
+    \beta,$ $x \in \null \beta,$ and thus
     $$
     \beta(\varphi(w)v - \varphi(v)w) = 0.
     $$
@@ -156,27 +156,27 @@
     $$
     \varphi(w) \beta(v) = \varphi(v) \beta(w).
     $$
-    When $v, w \not \in \ker \varphi,$ we know $\beta(v)/\varphi(v) =
+    When $v, w \not \in \null \varphi,$ we know $\beta(v)/\varphi(v) =
     \beta(w)/\varphi(w)$ for all such $v, w,$ meaning
     $$
     \beta(v) = c\varphi(v)
     $$
-    for some constant $c \in \mathbb F$ for all $v \not \in \ker
+    for some constant $c \in \mathbb F$ for all $v \not \in \null
     \varphi.$ Combining this result with \eqref{null_case}, there
     exists some constant $c \in \mathbb F$ such that
     $$
     \beta = c \varphi
     $$
-    if $\ker \varphi \subseteq \ker \beta.$
+    if $\null \varphi \subseteq \null \beta.$
 
     Conversely, let us suppose that we have $\varphi, \beta \in V'$
     such that $\beta = c \varphi$ for some $c \in \mathbb F.$ Then,
     $\beta(v) = \varphi(cv)$ for all $v \in V.$ Thus, consider the
-    case when $v \in \ker \varphi.$ Then, $\beta(v) = c\varphi(v) =
-    c(0) = 0,$ meaning $v \in \ker \beta.$ Hence, $\ker \varphi
-    \subseteq \ker \beta.$
+    case when $v \in \null \varphi.$ Then, $\beta(v) = c\varphi(v) =
+    c(0) = 0,$ meaning $v \in \null \beta.$ Hence, $\null \varphi
+    \subseteq \null \beta.$
 
-    Therefore, $\ker \varphi \subseteq \ker \beta$ iff $\beta = c
+    Therefore, $\null \varphi \subseteq \null \beta$ iff $\beta = c
     \varphi$ for some constant $c \in \mathbb F.$ \qed
 \end{enumerate}
 
