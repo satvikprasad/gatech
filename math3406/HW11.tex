@@ -1,0 +1,156 @@
+\documentclass[12pt]{article}
+
+\input{header}
+
+\begin{document}
+\subsection{Writing Proofs}
+\begin{enumerate}
+    % 7A #7: T in L(V, W)
+  \item
+    \begin{enumerate}
+        % dim null T^* = dim null T + dim W - dim V
+      \item Since $\null T^* = (\range T)^\perp,$ and $\dim (\range T)^\perp = \dim W - \dim \range T,$ we can conclude
+        \begin{align*}
+          \dim \null T^* = \dim  W - (\dim V - \dim \null T)
+        \end{align*}
+        via rank-nullity on $T,$ meaning $$\dim \null T^* = \dim \null T + \dim W - \dim V$$ as required.
+
+        % dim range T^* = dim range T
+      \item By rank-nullity on $T^*,$ we know $\dim \range T^* = \dim W - \dim \null T^*.$ Consequently, by the above we get $$\dim \range T^* = \dim V - \dim \null T,$$
+        and via rank-nullity on $T,$ we conclude $\dim \range T^* = \dim \range T$ as required.
+    \end{enumerate}
+
+    % 7A #11: S(u, v) = (-v, u) on F^2
+  \item
+    \begin{enumerate}
+        % Formula for S^*
+      \item We have $\mathbb F^2$ with the Euclidean inner product. Thus, for $S^*$ we know  for all $v = (a, b) \in \mathbb F^2,$ and $w = (p, q) \in \mathbb F^2$
+        \begin{align*}
+          \langle S(a, b), (p, q) \rangle = \langle (a, b), S^*(p, q)\rangle.
+        \end{align*}
+
+        Hence, for all $a, b \in \mathbb F,$ we have
+        \begin{align*}
+          -b\overline{p} + a\overline{q} = a\overline{S^*(p, q)_1} + b\overline{S^*(p, q)_2},
+        \end{align*}
+        or equivalently, for all $v \in \mathbb F^2,$
+        \begin{align*}
+          \langle v, (q, -p) - S^*(p, q)\rangle = 0.
+        \end{align*}
+
+        Setting $v = (q, -p) - S^*(p, q),$ we get $$
+        \|(q, -p) - S^*(p, q)\|^2 = 0 \Rightarrow S^*(p, q) = (q, -p)
+        $$
+        as required.
+
+        % S is normal but not self-adjoint
+      \item Checking $S S^*,$ we have
+        \begin{align*}
+          S S^\star(a, b) =S(b, -a) = (a, b).
+        \end{align*}
+        Similarly, $$S^* S (a, b)= S^*(-b, a) = (a, b),$$ meaning $S^* S(v) = SS^*$ for all $v \in \mathbb F^2,$ and hence $S^* S = S S^*,$ meaning $S$ is normal.
+
+        However, $S(1, 1) = (-1, 1) \neq (1, -1) =  S^*(1, 1),$ meaning $S \neq S^*,$ and hence $S$ is not self-adjoint
+    \end{enumerate}
+
+    % 7A #31: V = span(1, cos x, ..., cos nx, sin x, ..., sin nx)
+  \item
+    \begin{enumerate}
+        % Df = f': D^* = -D, so D is normal
+      \item Let $D \in \mathcal L(V)$ be the operator $Df = f'.$ Then, $D^*$ is defined such that for all $v, w \in V,$ we have
+        \begin{align*}
+          \langle Dv, w \rangle = \langle v, D^* w\rangle.
+        \end{align*}
+
+        Expanding the definition, we have
+        \begin{align*}
+          \int_{-\pi}^{\pi}  w(x) \, dv(x) = \int_{-\pi}^{\pi} v(x) D^*w (x) \, dx.
+        \end{align*}
+
+        Using integration by parts, we have
+        \begin{align*}
+          w(x) v(x) \bigg \vert_{-\pi}^{\pi} -\int_{-\pi}^{\pi} Dw(x) v(x) \, dx = \langle v, D^* w \rangle.
+        \end{align*}
+
+        Since $\cos(n\pi) = \cos(-n\pi)$ for any integer $n \geq 0,$  $$w(x) v(x) \bigg \vert_{-\pi}^{\pi} = 0,$$ meaning we have
+        \begin{align*}
+          - \langle v, Dw \rangle = \langle v, D^*w\rangle \Rightarrow \langle v, D w + D^\star w\rangle = 0
+        \end{align*}
+        for all $v, w \in V.$ Therefore, this implies $$
+        D w + D^* w = 0
+        $$
+        for all $w \in V,$ meaning $D^* = -D.$ Since $D$ commutes with any polynomial of $D,$ this means $D^*D = DD^*,$ and hence $D$ is normal. \qed
+
+        % Tf = f'': T is self-adjoint
+      \item Let $T \in \mathcal L(V)$ be the operator $Tf = f''.$ Then, $T^*$ is defined such that for all $v, w \in V,$ we have
+        \begin{align*}
+          \langle Tv, w \rangle = \langle v, T^* w\rangle.
+        \end{align*}
+
+        Expanding the definition, we have
+        \begin{align*}
+          \int_{-\pi}^{\pi} v''(x) w(x) \, dx = \int_{-\pi}^{\pi} v(x) T^*w(x) \, dx.
+        \end{align*}
+
+        Using integration by parts twice, we have
+        \begin{align*}
+          \int_{-\pi}^{\pi} v''(x) w(x) \, dx &= v'(x) w(x) \bigg \vert_{-\pi}^{\pi} - \int_{-\pi}^{\pi} v'(x) w'(x) \, dx \\
+          &= v'(x) w(x) \bigg \vert_{-\pi}^{\pi} - v(x) w'(x) \bigg \vert_{-\pi}^{\pi} + \int_{-\pi}^{\pi} v(x) w''(x) \, dx.
+        \end{align*}
+
+        Since $\cos(k\pi) = \cos(-k\pi)$ and $\sin(k\pi) = \sin(-k\pi)$ for any integer $k \geq 0,$ every $f \in V$ satisfies $f(\pi) = f(-\pi).$ Since $D \in \mathcal L(V),$ $v'$ and $w'$ are also in $V,$ so both boundary terms vanish, meaning we have
+        \begin{align*}
+          \langle v, Tw \rangle = \langle v, T^*w\rangle \Rightarrow \langle v, T w - T^* w\rangle = 0
+        \end{align*}
+        for all $v, w \in V.$ Therefore, this implies $$
+        T w - T^* w = 0
+        $$
+        for all $w \in V,$ meaning $T^* = T,$ and hence $T$ is self-adjoint. \qed
+    \end{enumerate}
+
+    % 7B #3: F = C, T normal. Eigenvalues in {0, 1} iff T = P_U
+  \item For the forward direction, assume $T$ is normal and has eigenvalues in $\{0, 1\}.$ Since $T$ is normal, we know $T T^* = T^* T.$ Because $T$ has eigenvalues in $\{0, 1\},$ $Tu = \lambda u$ for any $u \in V$ implies $\lambda \in \{0, 1\}.$
+
+    Since $T$ is normal, by the complex spectral theorem, $V$ has some orthonormal basis consisting of only eigenvectors of $T$, and these eigenvectors each have eigenvalues in $\{0, 1\}$ by our hypothesis. Label the basis $\beta = \{v_1, \ldots, v_m, w_1, \ldots, w_k\}$ where $v_j$ has corresponding eigenvalue $0,$ and $w_j$ has corresponding eigenvalue $1.$
+
+    Then, for any $u \in V,$ $$u = \sum_{j = 1}^{m} \mu_j v_j + \sum_{j = 1}^{k} \lambda_j w_j,$$ since $\beta$ is a basis. Applying $T$ to $u$ yields
+    \begin{align*}
+      T u = \sum_{j = 1}^{k} \lambda_j w_j.
+    \end{align*}
+
+    Label $U = \Span(w_1, \ldots, w_k).$ Then, since $\beta$ is an orthonormal basis, $\sum_{j = 1}^{m} \mu_j v_j \in U^\perp,$ and $\sum_{j = 1}^{k} \lambda_j w_j \in U,$ and since $Tu = \sum_{j = 1}^{k} \lambda_j w_j \in U,$ by definition for all $u \in V,$ $T = P_U u,$ meaning $T = P_U$ as required.
+
+    % 7B #19: T self-adjoint, U invariant under T
+    Conversely, assume $T = P_U$ for some subspace $U$ of $V.$ Then, for any eigenvalue $\lambda,$ $P_U v = \lambda v$ for some $v \in V \setminus \{0\}.$ Applying $P_U$ to both sides, we have
+    \begin{align*}
+      P_U^2 v = P_u\lambda v = \lambda P_U v = \lambda^2 v.
+    \end{align*}
+    Since $P_U^2 = P_U,$ we get
+    \begin{align*}
+      \lambda v = P_U v = \lambda^2 v,
+    \end{align*}
+    meaning either $\lambda = 0$ or $\lambda = 1$ as required.
+
+    Therefore, if $T$ is normal then $T$ has only eigenvalues in $\{0, 1\}$ iff there is some subspace $U$ in $V$ with $T = P_U.$ \qed
+  \item
+    \begin{enumerate}
+        % U^perp is invariant under T
+      \item Assume that $T$ is self-adjoint, and $U$ is invariant under $T.$ Consider some $v \in U^\perp,$ i.e., $\langle v, u \rangle = 0$ for all $u \in U.$ Then, for all $w \in U,$ $\langle Tv, w \rangle = \langle v, T^* w \rangle = \langle v, Tw\rangle .$
+
+        Since $U$ is invariant under $T,$ for all $w \in U$ we have $Tw \in U,$ meaning $\langle Tv, w\rangle = \langle v, u \rangle  = 0$ for some $Tw = u \in U,$ meaning $Tv \in U^\perp.$ Hence, $U^\perp$ is invariant under $T.$ \qed
+
+        % T|_U is self-adjoint
+      \item
+
+        % T|_{U^perp} is self-adjoint
+      \item
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Evaluating Proofs}
+% Claim: T in L(C^3) with only eigenvalues 2, 3 has T^2 - 5T + 6I = 0.
+
+\subsection{Using Computers}
+% Claim: columns of A are an orthonormal basis of C^n iff rows are.
+
+\end{document}
