@@ -19,22 +19,29 @@
 % Math operators set upright in the serif math font (not the sans text font)
 \DeclareMathOperator{\dist}{dist}
 \DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\lcm}{lcm}
 \usepackage{enumitem}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
 
-% \putnam{year}{problem}: heading with links to the problem sheet, its TeX source, and solutions
-\newcommand{\putnam}[2]{%
-  \subsection*{#1 #2}\phantomsection\label{p:#1#2}%
+% \putnam{number}{year}{problem}{area}: numbered heading, TOC entry, links to the archive
+\newcommand{\archivelinks}[1]{%
   {\small
     \href{https://kskedlaya.org/putnam-archive/#1.pdf}{problems PDF} \textbar{}
-    \href{https://kskedlaya.org/putnam-archive/#1.tex}{problems TeX} \textbar{}
-\href{https://kskedlaya.org/putnam-archive/#1s.pdf}{solutions PDF}\par}}
+    \href{https://kskedlaya.org/putnam-archive/#1.tex}{problems TeX}%
+\ifnum#1>1994\ \textbar{} \href{https://kskedlaya.org/putnam-archive/#1s.pdf}{solutions PDF}\fi\par}}
+\newcommand{\putnam}[4]{%
+  \subsection*{\if\relax\detokenize{#1}\relax\else\##1\quad\fi #2 #3\hfill{\normalsize\normalfont #4}}%
+  \phantomsection\label{p:#2#3}%
+  \addcontentsline{toc}{subsection}{\if\relax\detokenize{#1}\relax\else\##1\quad\fi #2 #3 \textperiodcentered\ #4}%
+\archivelinks{#2}}
+\newcommand{\extra}[3]{%
+  \subsection*{\if\relax\detokenize{#1}\relax\else\##1\quad\fi #2\hfill{\normalsize\normalfont #3}}%
+  \phantomsection
+\addcontentsline{toc}{subsection}{\if\relax\detokenize{#1}\relax\else\##1\quad\fi #2 \textperiodcentered\ #3}}
 \newenvironment{statement}{\par\medskip\noindent\textbf{Problem.}\ }{\par}
 \newenvironment{scratch}{\par\medskip\noindent\textbf{Ideas tried.}\ }{\par}
 \newenvironment{solution}{\par\medskip\noindent\textbf{Solution.}\ }{\hfill$\blacksquare$\par}
 \newcommand{\takeaway}[1]{\par\medskip\noindent\textbf{Trigger $\to$ tool:}\ #1\par}
-\newcommand{\seeearlier}[2]{
-\subsection*{#1 #2}\noindent See page~\pageref{p:#1#2}.\par}
 
 \title{Putnam Technique Workbook}
 \author{}
@@ -42,15 +49,1359 @@
 
 \begin{document}
 \maketitle
-\noindent Sections are ordered by how often each technique appeared in the 2010--2023 exams.
-Paste each statement from the linked TeX source into its \texttt{statement} block,
-then type your work below it.
+\noindent Work the problems \textbf{in order and stop wherever you run out of time}. The order is built so
+that the first $k$ problems are the best $k$ to have done, for every $k$.
+
+\medskip\noindent\textbf{How the order was built.}
+\begin{itemize}[nosep]
+  \item \emph{Where the points are.} Every A1--A3 and B1--B3 from 2010--2025 (the problems most people
+    actually score on) was tagged by area. Share of those 96 slots:
+    Analysis and calculus 26\%, Number theory / modular arithmetic 23\%, Combinatorics and games 18\%, Polynomials 8\%, Geometry 7\%, Linear algebra 6\%, Inequalities and optimisation 5\%, Probability 3\%, Sequences and telescoping 3\%.
+  \item \emph{Your weak areas.} Polynomials, number theory / modular arithmetic and linear algebra count
+    $3\times$: a problem there teaches you more than one in an area you already handle.
+  \item \emph{Diminishing returns.} Each further problem in the same area is worth $0.8\times$ the
+    previous one, counting problems already worked (see the appendix).
+  \item \emph{Difficulty.} Within an area, problems run easy $\to$ hard so each sets up the next, and a
+    problem is discounted by the chance one that hard is convertible on the day
+    (levels 1, 2, 3, 4 get 1.0, 0.85, 0.65, 0.45).
+\end{itemize}
+Value $=$ (area share) $\times$ (weakness) $\times$ (diminishing returns) $\times$ (difficulty). Within every
+area the values strictly decrease, so the $k$ highest-value problems always form an easy-first prefix of
+each area, and sorting by value gives the best set for \emph{every} stopping point at once. The areas
+interleave as a result, so as on the exam you will not know in advance which tool a problem needs.
+Problems you had already worked are in the appendix, not in the sequence.
 \tableofcontents
 \newpage
 
-\section{Recurrence manipulation and telescoping}
+\section{Problem sequence}
 
-\putnam{2011}{A2}
+\putnam{1}{2020}{A1}{Number theory / modular arithmetic}
+\begin{statement}
+  How many positive integers $N$ satisfy all of the following three conditions?
+  \begin{enumerate}
+    \item[(i)] $N$ is divisible by 2020.
+    \item[(ii)] $N$ has at most 2020 decimal digits.
+    \item[(iii)] The decimal digits of $N$ are a string of consecutive ones followed by a string of consecutive zeros.
+  \end{enumerate}
+\end{statement}
+\begin{scratch}
+  For such an $N,$ we know $N \equiv 0 \pmod {2020},$ and since the decimal digits of $N$ are a string of consecutive ones followed by a string of consecutive zeros, we have
+  \begin{align*}
+    N = \sum_{i = j}^{K} 10^i = \sum_{i = 0}^{K - j} 10^{i + j} = 10^j \sum_{i = 0}^{K - j} 10^{i}.
+  \end{align*}
+  for $K + 1$-digit number $N,$ where $K \leq 2019.$
+
+  By the formula for a geometric progression, we have
+  \begin{align*}
+    N = \dfrac{10^j (10^{K - j + 1} - 1)}{9}.
+  \end{align*}
+
+  Computing the modular inverse of $9$ residue $2020,$ we have
+  \begin{align*}
+    9 \cdot 449 \equiv 1 \pmod {2020},
+  \end{align*}
+  meaning $$N \equiv 10^j (10^{K -j + 1} - 1) \cdot 449 \equiv 449 \cdot (10^{K + 1} - 10^j) \equiv 0 \pmod{2020}.$$
+
+  We want to find combinations of $K, j$ that satisfy the above equation. Since $\gcd(2020, 449) = 1,$ then we know
+  \begin{align*}
+    10^{K + 1} \equiv 10^j \pmod {2020}.
+  \end{align*}
+
+  Therefore, we have $10^{j}(10^{K + 1 - j} - 1) \equiv 0 \pmod {2020}.$ Factoring $2020$ yields $$
+  2020 = 2^2 \cdot 5 \cdot 101.$$
+
+  Since $101$ is prime, and $101 \nmid 10^j$ for all $j \geq 0,$ we know $K + 1 - j \equiv 0 \pmod 4.$
+
+  \begin{enumerate}
+    \item If $j \geq 2,$ then we have no extra conditions.
+
+    \item If $0 \leq j \leq 1,$ then we need $10^{K + 1 - j} \equiv 1 \pmod 2$ which is impossible.
+  \end{enumerate}
+
+  Therefore, we need $2019 \geq K \equiv j - 1 \pmod 4,$ and $K \geq j \geq 2.$
+
+  Enumerating on $K \bmod 4$: write $K = 4s + r$ with $r \in \{1, 2, 3, 4\}$. The valid $j$ are those with
+  $j \equiv K + 1 \pmod 4$ and $2 \leq j \leq K - 3$, and there are exactly $s$ of them. Since $K \leq 2019 = 4 \cdot 504 + 3$,
+  $s$ runs up to $504$ for $r = 1, 2, 3$, but only up to $503$ for $r = 4$ (the last such $K$ is $2016$). Hence
+  \begin{align*}
+    n &= 3\sum_{s = 1}^{504} s + \sum_{s = 1}^{503} s
+    = 3 \cdot \frac{504 \cdot 505}{2} + \frac{503 \cdot 504}{2} \\
+    &= 381780 + 126756 = 508536.
+  \end{align*}
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{If stuck at modular equivalence, you can try and spot prime factors of the modulo. Essentially CRT.}
+
+\putnam{2}{2017}{A1}{Number theory / modular arithmetic}
+\begin{statement}
+  Let $S$ be the smallest set of positive integers such that
+  \begin{enumerate}
+    \item[(a)]
+      $2$ is in $S$,
+    \item[(b)]
+      $n$ is in $S$ whenever $n^2$ is in $S$, and
+    \item[(c)]
+      $(n+5)^2$ is in $S$ whenever $n$ is in $S$.
+  \end{enumerate}
+  Which positive integers are not in $S$?
+
+  (The set $S$ is ``smallest'' in the sense that $S$ is contained in any other such set.)
+\end{statement}
+\begin{scratch}
+  List residues:
+  \begin{enumerate}
+    \item $0 \to 0$
+    \item $1 \to 1,$ achieved by $6 + 5M.$
+    \item $2 \to 4$, achieved by $2 + 5M.$
+    \item $3 \to 4,$ achieved by $9 + 5M.$
+    \item $4 \to 1$, achieved by $4 + 5M.$
+  \end{enumerate}
+
+  Multiples of $5,$ $1, 3.$
+\end{scratch}
+\begin{solution}
+  Assume $n$ is in $S$. Then, we know $(n+5)^2$ is in $S,$ and hence $n + 5$ is in $S.$ Therefore, $$n \in S \Rightarrow n + 5M \in S$$ for any $M \geq 0.$
+
+  We can achieve:
+
+  % 2, 49, 54^2$
+  \begin{enumerate}
+    \item 2, trivially
+    \item 6, from the chain $2 \to 49 \to 54^2 \to 56^2 \to 56 \to 121 \to 11 \to 36 \to 6,$ since $56^2 \equiv 56 \equiv 1 \pmod 5.$
+    \item 4, from the chain $6 \to 16 \to 4.$
+    \item 3, from the chain $4 \to 9 \to 3,$
+  \end{enumerate}
+  meaning any such set $A$ satisfying the above conditions must satisfy
+  \begin{align*}
+    A \supseteq \{x \equiv k \pmod 5 : k \in \{1, 2, 3, 4\}\} \setminus \{1\} =: P.
+  \end{align*}
+
+  Therefore, if $P$ satisfies the conditions, then $P = S.$ Assume some arbitrary positive integer $x \in P.$ Then:
+  \begin{enumerate}
+    \item If $x = 2 + 5M,$ for integer $M \geq 0,$ then $(x + 5)^2 \in S$ since $(x + 5)^2 \equiv 4 \pmod 5,$ and $(x + 5)^2 \geq 4.$ Since $2$ is not a quadratic residues, (b) is also satisfied.
+
+    \item If $x = 4 + 5M,$ then $(x + 5)^2 \equiv 1 \pmod 5,$ and since $x + 5 \geq 4 \Rightarrow (x + 5)^2 \geq 16,$ $(x+ 5)^2 \in S.$
+
+      For $n^2 = 4 + 5M,$ $n \equiv 2 \pmod 5$ or $n \equiv 3 \pmod 5.$ If $n \equiv 2 \pmod 5,$ then trivially $n \in S.$ Otherwise, if $n \equiv 3 \pmod 5,$ then trivially $n \in S.$ In both cases, $n \in S.$
+
+    \item If $x = 3 + 5M,$ then by a similar argument $(x + 5)^2 \in S,$ and since 3 is not a quadratic residue, (b) is also satisfied.
+
+    \item Finally, if $x = 6 + 5M,$ then $x^2 \in S,$ and the only quadratic residue of $1$ is $1$ or $4,$ so the bad case is when $x = 1,$ which is impossible.
+  \end{enumerate}
+
+  Thus, $P$ satisfies the conditions, meaning $P = S.$
+\end{solution}
+\takeaway{}
+
+\putnam{3}{2024}{A1}{Number theory / modular arithmetic}
+\begin{statement}
+  Determine all positive integers $n$ for which there exist positive integers $a$, $b$, and $c$ satisfying
+  \[
+    2a^n + 3b^n = 4c^n.
+  \]
+\end{statement}
+\begin{scratch}
+  Write $b = 2^r j$ for some integer $r \geq 0$ and some positive integer $j$ with $\gcd(2, j) = 1.$ This is always possible due to prime factorization.
+
+  Then, we have
+  \begin{align*}
+    2a^{n} + 3 \cdot 2^{rn} j^{n} = 4c^{n}.
+  \end{align*}
+
+  If $r = 0,$ we have $$2 a^n + 3 j^n = 4c^n,$$ and taking modulo 2 yields a contradiction. Hence, $r \geq 1.$
+
+  Then, assume $rn \geq 1,$ meaning we can factor out a $2$ and hence yield
+  \begin{align*}
+    a^n + 3 \cdot 2^{rn - 1} j^n = 2c^n.
+  \end{align*}
+
+  Here, we have two cases:
+  \begin{enumerate}
+    \item If $r = 1, n = 1,$ then we get
+      \begin{align*}
+        a + 3j = 2c,
+      \end{align*}
+      which has solutions for odd $a.$ Therefore, $n = 1$ has solutions.
+
+    \item Otherwise, if $r > 1$ or $n > 1,$ we have
+      \begin{align*}
+        a \equiv 0 \pmod 2,
+      \end{align*}
+      meaning $a = 2^i P$ for some $P > 0,$ $i > 0,$ and $\gcd(2, P) = 1.$ Substituting this back in, we have
+      \begin{align*}
+        2^{ni} P^n + 3 \cdot 2^{rn - 1} j^n = 2c^n = 2 \left(
+          2^{ni - 1} P^{n} + 3 \cdot 2^{rn - 2} j^n
+        \right),
+      \end{align*}
+      meaning $$
+      c^n = 2^{ni - 1} P^n + 3 \cdot 2^{rn - 2} j^n.
+      $$
+  \end{enumerate}
+
+  Gets unruly, instead try
+
+  \vspace{3mm}
+
+  Write $a = 2^{\alpha} A,\ b = 2^{\beta} B,\ c = 2^{\gamma} C,$ where $\alpha, \beta, \gamma \geq 0,$ $\gcd(A, 2) = \gcd(B, 2) = \gcd(C, 2) = 1.$
+
+  Then, we get
+  \begin{align*}
+    2^{n\alpha + 1} A^n + 3 \cdot 2^{n\beta} B^{n} = 2^{n\gamma + 2} C^n.
+  \end{align*}
+
+  Let $a_1 = n\alpha + 1,\ a_2 = n\beta,\ a_3 = n \gamma + 2$ be the exponents of $2$ in the three terms. Note that
+  $A^n,\ 3B^n,\ C^n$ are all odd.
+
+  Suppose one exponent is strictly smaller than the other two, say $a_1 < a_2, a_3$. Dividing through by $2^{a_1}$ gives
+  \begin{align*}
+    A^{n} = 2^{a_3 - a_1} C^n - 3 \cdot 2^{a_2 - a_1} B^n,
+  \end{align*}
+  where the right side is even, so $2 \mid A^n$ and hence $2 \mid A$ by Euclid's lemma, a contradiction. The cases
+  $a_2 < a_1, a_3$ and $a_3 < a_1, a_2$ are identical: dividing by the smallest power of $2$ leaves one odd term equal
+  to a combination of even terms. (In particular, $a_2 = 0$, i.e.\ $\beta = 0$, is impossible, which recovers the parity argument.)
+
+  Therefore, the minimum of $a_1, a_2, a_3$ is attained by \emph{at least two} of them, i.e.\ at least one of
+  \begin{align*}
+    n\alpha + 1 = n\beta, \qquad n\beta = n \gamma + 2, \qquad n\alpha + 1 = n\gamma + 2
+  \end{align*}
+  holds (with that common value $\leq$ the third exponent).
+
+  However, $a_1 \equiv 1,\ a_2 \equiv 0,\ a_3 \equiv 2 \pmod n$, and these residues are pairwise distinct when $n \geq 3$,
+  so no two of the exponents can be equal, which is a contradiction.
+
+  Hence, we need $n \leq 2.$ For $n = 1,$ take $(a, b, c) = (1, 2, 2)$: $2 \cdot 1 + 3 \cdot 2 = 8 = 4 \cdot 2.$ For $n = 2,$ we need
+  \begin{align*}
+    2a^2 + 3b^2 = 4c^2.
+  \end{align*}
+
+  Suppose a solution exists, and pick one with $a$ minimal. Taking the entire expression modulo $3,$ we have
+  \begin{align*}
+    2a^2 - c^2 \equiv 0 \pmod 3.
+  \end{align*}
+  If $3 \nmid a,$ then $(c a^{-1})^2 \equiv 2 \pmod 3,$ but $2$ is not a quadratic residue mod $3$, a contradiction.
+  So $3 \mid a,$ hence $3 \mid c^2$ and $3 \mid c$. Writing $a = 3a',\ c = 3c'$ gives
+  \begin{align*}
+    18a'^2 + 3b^2 = 36c'^2 \implies b^2 = 12c'^2 - 6a'^2,
+  \end{align*}
+  so $3 \mid b$. Writing $b = 3b'$ and dividing by $9$ gives
+  \begin{align*}
+    2a'^2 + 3b'^2 = 4c'^2,
+  \end{align*}
+  another positive solution with $a' = a/3 < a$, contradicting minimality. So $n = 2$ has no solutions.
+
+  Therefore, the answer is $n = 1$ only. \qed
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{Prove a Diophantine equation has no solutions, especially one that is homogeneous (every term has the same degree, so a solution can be scaled down) $\to$ infinite descent: take a minimal solution, show a prime $p$ divides every variable, divide out to get a smaller solution. Equivalently, compare the power of $p$ in each term: if a sum is $0$, the smallest power of $p$ must appear in at least two terms. If the argument with $p$ breaks for some small $n$, try a different prime from the coefficients (here $3$ handles $n = 2$), using quadratic residues mod $p$.}
+
+\putnam{4}{2019}{A1}{Number theory / modular arithmetic}
+\begin{statement}
+  Determine all possible values of the expression
+  \[
+    A^3+B^3+C^3-3ABC
+  \]
+  where $A, B$, and $C$ are nonnegative integers.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{5}{2004}{B1}{Polynomials}
+\begin{statement}
+  Let $P(x) = c_n x^n + c_{n-1} x^{n-1} + \cdots + c_0$ be a polynomial with
+  integer coefficients. Suppose that $r$ is a rational number such that
+  $P(r) = 0$.  Show that the $n$ numbers
+  \begin{gather*}
+    c_n r, \, c_n r^2 + c_{n-1} r, \, c_n r^3 + c_{n-1} r^2 + c_{n-2} r, \\
+    \dots, \, c_n r^n + c_{n-1} r^{n-1} + \cdots + c_1 r
+  \end{gather*}
+  are integers.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{6}{2022}{A1}{Analysis and calculus}
+\begin{statement}
+  Determine all ordered pairs of real numbers $(a,b)$ such that the line $y = ax+b$ intersects the curve $y = \ln(1+x^2)$ in exactly one point.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{7}{2007}{B1}{Polynomials}
+\begin{statement}
+  Let $f$ be a polynomial with positive integer coefficients. Prove
+  that if $n$ is a positive integer, then $f(n)$ divides $f(f(n)+1)$ if
+  and only if $n=1$. [Editor's note: one must assume $f$ is nonconstant.]
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{8}{2025}{A1}{Number theory / modular arithmetic}
+\begin{statement}
+  Let $m_0$ and $n_0$ be distinct positive integers. For every positive integer $k$,
+  define $m_k$ and $n_k$ to be the relatively prime positive integers such that
+  \[
+    \frac{m_k}{n_k} = \frac{2m_{k-1} + 1}{2n_{k-1}+1}.
+  \]
+  Prove that $2m_k+1$ and $2n_k+1$ are relatively prime for all but finitely many positive integers $k$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{9}{2018}{B1}{Combinatorics and games}
+\begin{statement}
+  Let $\mathcal{P}$ be the set of vectors defined by
+  \[
+    \mathcal{P} = \left\{ \left.
+      \begin{pmatrix} a \\ b
+    \end{pmatrix} \right| 0 \leq a \leq 2, 0 \leq b \leq 100, \text{ and } a,b \in \mathbb{Z} \right\}.
+  \]
+  Find all $\mathbf{v} \in \mathcal{P}$ such that the set $\mathcal{P} \setminus \{ \mathbf{v} \}$ obtained by omitting
+  vector $\mathbf{v}$ from $\mathcal{P}$ can be partitioned into two sets of equal size and equal sum.
+\end{statement}
+\begin{scratch}
+  We want to be able to partition $\mathcal P \setminus \{v\}$, where $v = (v_1, v_2) \in \mathcal P$ into two sets of equal size and equal sum.
+
+  The sum over $\mathcal P$ satisfies
+  \[
+    S= (3 \cdot 101, 50 \cdot 101 \cdot 3) = (303, 15150),
+  \]
+  meaning our two sets of size $151$ must have sum
+  \[
+    (303/2 - v_1/2, 7575 - v_2 / 2).
+  \]
+  Since the sum of both partitions must be integral, we know $v_1$ must be odd, and $v_2$ must be even. Hence, $v_1 = 1$. Therefore, if $v = (1, 2k)$, each partition must have sum
+  \[
+    (151, 7575 - k),
+  \]
+  where $0 \leq k \leq 50$.
+
+  After selecting this $v$, we have $100$ vectors left with first coordinate $1$.
+
+  Pairing $(0, b)$ with $(0, 100 - b)$, for $i \in \{0, 1\}$ we can construct sets
+  \[
+    A_i = \{(0, b), (0, 100 - b), (2, b),  (2, 100 - b) : 0 \leq b < 50, \ b \equiv i \mod 2\},
+  \]
+  with sum $S = (100, 5000)$. It remains to allocate $(0, 50)$, $(2, 50)$ and $(1, x)$ for $x \in \{0, \ldots, 100\} \setminus \{v\}$.
+
+  Assign $(0, 50)$ to $A_0$ and $(2, 50)$ to $A_1$, meaning we still need $51$ in the first coordinate, and $2525 - k $ in the second coordinate for $A_0$, and $49$ in the first coordinate, and $2525 - k$ in the second. This is impossible if we assign equal numbers of vectors.
+
+  Thus, assign both $(0, 50)$ and $(2, 50)$ to $A_0$, meaning we need $2475 - k$ in the second coordinate (from 49 vectors) for $A_0$, and $2575 - k$ in the second coordinate for $A_1$ (from 51 vectors). Thus, our problem reduces to selecting a set of $49$ elements from \[\{0, 1, \ldots, 100\} \setminus \{2k\}\] with sum $2475 - k$.
+
+  \begin{enumerate}
+    \item If $k = 50$
+
+    \item Otherwise, WLOG assume $k > 25$. For $0 \leq b < 50$, $b \neq 100 - 2k$, we can construct $49$ pairs $(0, 100 - b)$ that sum to $100$, and a pair $(100 - 2k, 50)$ that sums to $150 - 2k$.
+
+      Distribute $24$ pairs that sum to $100$ each to $A_0$ and $A_1$,  leaving pair $(75 -k, 25 + k)$ alone, meaning we have a remaining sum of $75 - k$ and $175 - k$ from $1$ and $3$ respectively.
+
+      then, allocate $75 - k$ to $A_0$, and $\{25 + k, 100 - 2k, 50\}$ to $A_1$, concluding the construction.
+  \end{enumerate}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{10}{2015}{B1}{Analysis and calculus}
+\begin{statement}
+  Let $f$ be a three times differentiable function (defined on $\mathbb{R}$ and real-valued) such that $f$ has at least five distinct real zeros. Prove that $f + 6f' + 12f'' + 8f'''$ has at least two distinct real zeros.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{11}{2015}{A2}{Number theory / modular arithmetic}
+\begin{statement}
+  Let $a_0=1$, $a_1=2$, and $a_n=4a_{n-1}-a_{n-2}$ for $n\geq 2$. Find an odd prime factor of $a_{2015}$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{12}{2003}{B1}{Linear algebra}
+\begin{statement}
+  Do there exist polynomials  $a(x), b(x), c(y), d(y)$  such that
+  \[
+    1 + x y + x^2 y^2 = a(x) c(y) + b(x) d(y)
+  \]
+  holds identically?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{13}{2010}{A1}{Combinatorics and games}
+\begin{statement}
+  Given a positive integer $n$, what is the largest $k$ such that the
+  numbers $1,2,\dots,n$ can be put into $k$ boxes so that the sum of the numbers
+  in each box is the same? [When $n=8$, the example $\{1,2,3,6\}, \{4,8\}, \{5,7\}$
+  shows that the largest $k$ is \emph{at least} 3.]
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{14}{2018}{B2}{Polynomials}
+\begin{statement}
+  Let $n$ be a positive integer, and let $f_n(z) = n + (n-1) z + (n-2)z^2 + \cdots + z^{n-1}$. Prove that
+  $f_n$ has no roots in the closed unit disk $\{z \in \mathbb{C}\colon |z| \leq 1 \}$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{15}{2016}{A1}{Number theory / modular arithmetic}
+\begin{statement}
+  Find the smallest positive integer $j$ such that for every polynomial $p(x)$ with integer coefficients and for every integer $k$, the integer
+  \[
+    p^{(j)}(k) = \left. \frac{d^j}{dx^j} p(x) \right|_{x=k}
+  \]
+  (the $j$-th derivative of $p(x)$ at $k$) is divisible by 2016.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{16}{1990}{A5}{Linear algebra}
+\begin{statement}
+  If $\mathbf{A}$ and $\mathbf{B}$ are square matrices of the
+  same size such that $\mathbf{ABAB = 0}$, does it follow that
+  $\mathbf{BABA = 0}$?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{17}{2013}{A1}{Combinatorics and games}
+\begin{statement}
+  Recall that a regular icosahedron is a convex polyhedron
+  having 12 vertices and 20 faces;
+  the faces are congruent equilateral triangles.
+  On each face of a regular icosahedron is written a nonnegative integer
+  such that the sum of all 20 integers is 39. Show that there are
+  two faces that share a vertex and have the same integer written on them.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{18}{2025}{A2}{Analysis and calculus}
+\begin{statement}
+  Find the largest real number $a$ and the smallest real number $b$ such that
+  \[
+    ax(\pi-x) \leq \sin x \leq bx(\pi-x)
+  \]
+  for all $x$ in the interval $[0, \pi]$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{19}{2023}{A2}{Polynomials}
+\begin{statement}
+  Let $n$ be an even positive integer. Let $p$ be a monic, real polynomial of degree $2n$; that is to say, $p(x) = x^{2n} + a_{2n-1} x^{2n-1} + \cdots + a_1 x + a_0$ for some real coefficients $a_0, \dots, a_{2n-1}$. Suppose that $p(1/k) = k^2$ for all integers $k$ such that $1 \leq |k| \leq n$. Find all other real numbers $x$ for which $p(1/x) = x^2$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{20}{2023}{B2}{Number theory / modular arithmetic}
+\begin{statement}
+  For each positive integer $n$, let $k(n)$ be the number of ones in the binary representation of $2023 \cdot n$. What is the minimum value of $k(n)$?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{21}{2021}{A2}{Analysis and calculus}
+\begin{statement}
+  For every positive real number $x$, let
+  \[
+    g(x) = \lim_{r \to 0} ((x+1)^{r+1} - x^{r+1})^{\frac{1}{r}}.
+  \]
+  Find $\lim_{x \to \infty} \frac{g(x)}{x}$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{22}{2017}{A2}{Polynomials}
+\begin{statement}
+  Let $Q_0(x) = 1$, $Q_1(x) = x$, and
+  \[
+    Q_n(x) = \frac{(Q_{n-1}(x))^2 - 1}{Q_{n-2}(x)}
+  \]
+  for all $n \geq 2$. Show that, whenever $n$ is a positive integer, $Q_n(x)$ is equal to a polynomial with integer coefficients.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{23}{1991}{A2}{Linear algebra}
+\begin{statement}
+  Let $\mathbf{A}$ and $\mathbf{B}$ be different $n \times n$ matrices with real entries.
+  If $\mathbf{A}^3 = \mathbf{B}^3$ and $\mathbf{A}^2 \mathbf{B} = \mathbf{B}^2 \mathbf{A}$, can $\mathbf{A}^2 + \mathbf{B}^2$ be
+  invertible?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{24}{2024}{B1}{Combinatorics and games}
+\begin{statement}
+  Let $n$ and $k$ be positive integers. The square in the $i$th row and $j$th column of an $n$-by-$n$ grid contains the number $i+j-k$. For which $n$ and $k$ is it possible to select $n$ squares from the grid, no two in the same row or column, such that the numbers contained in the selected squares are exactly $1,2,\dots,n$?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{25}{2016}{A3}{Analysis and calculus}
+\begin{statement}
+  Suppose that $f$ is a function from $\mathbb{R}$ to $\mathbb{R}$ such that
+  \[
+    f(x) + f\left( 1 - \frac{1}{x} \right) = \arctan x
+  \]
+  for all real $x \neq 0$. (As usual, $y = \arctan x$ means $-\pi/2 < y < \pi/2$ and $\tan y = x$.) Find
+  \[
+    \int_0^1 f(x)\,dx.
+  \]
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{26}{2024}{A2}{Polynomials}
+\begin{statement}
+  For which real polynomials $p$ is there a real polynomial $q$ such that
+  \[
+    p(p(x)) - x = (p(x) - x)^2 q(x)
+  \]
+  for all real $x$?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{27}{2009}{A3}{Linear algebra}
+\begin{statement}
+  Let $d_n$ be the determinant of the $n \times n$ matrix whose entries, from
+  left to right and then from top to bottom, are $\cos 1, \cos 2, \dots, \cos
+  n^2$. (For example,
+    \[
+      d_3 = \left|
+      \begin{matrix} \cos 1 & \cos 2 & \cos 3 \\
+        \cos 4 & \cos 5 & \cos 6 \\
+        \cos 7 & \cos 8 & \cos 9
+      \end{matrix} \right|.
+    \]
+  The argument of $\cos$ is always in radians, not degrees.) Evaluate
+  $\lim_{n\to\infty} d_n$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{28}{2020}{B2}{Combinatorics and games}
+\begin{statement}
+  Let $k$ and $n$ be integers with $1 \leq k < n$. Alice and Bob play a game with $k$ pegs in a line of $n$ holes. At the beginning of the game, the pegs occupy the $k$ leftmost holes. A legal move consists of moving a single peg
+  to any vacant hole that is further to the right. The players alternate moves, with Alice playing first. The game ends when the pegs are in the $k$ rightmost holes, so whoever is next to play cannot move and therefore loses. For what values
+  of $n$ and $k$ does Alice have a winning strategy?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{29}{2010}{A4}{Number theory / modular arithmetic}
+\begin{statement}
+  Prove that for each positive integer $n$, the number
+  $10^{10^{10^n}} + 10^{10^n} + 10^n - 1$
+  is not prime.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{30}{2017}{B1}{Geometry}
+\begin{statement}
+  Let $L_1$ and $L_2$ be distinct lines in the plane. Prove that $L_1$ and $L_2$ intersect if and only if, for every
+  real number $\lambda\neq 0$ and every point $P$ not on $L_1$ or $L_2$, there exist points $A_1$ on $L_1$ and $A_2$
+  on $L_2$ such that $\overrightarrow{PA_2} = \lambda \overrightarrow{PA_1}$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{31}{2010}{A2}{Analysis and calculus}
+\begin{statement}
+  Find all differentiable functions $f:\mathbb{R} \to \mathbb{R}$ such that
+  \[
+    f'(x) = \frac{f(x+n)-f(x)}{n}
+  \]
+  for all real numbers $x$ and all positive integers $n$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{32}{2022}{B1}{Polynomials}
+\begin{statement}
+  Suppose that $P(x) = a_1 x + a_2 x^2 + \cdots + a_n x^n$ is a polynomial with integer coefficients, with $a_1$ odd. Suppose that $e^{P(x)} = b_0 + b_1 x + b_2 x^2 + \cdots$ for all $x$. Prove that $b_k$ is nonzero for all $k \geq 0$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{33}{2019}{B3}{Linear algebra}
+\begin{statement}
+  Let $Q$ be an $n$-by-$n$ real orthogonal matrix, and let $u \in \mathbb{R}^n$ be a unit column vector (that is,
+  $u^T u = 1$). Let $P = I - 2uu^T$, where $I$ is the $n$-by-$n$ identity matrix. Show that if $1$ is not an eigenvalue of $Q$, then $1$ is an eigenvalue of $PQ$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{34}{2023}{B1}{Combinatorics and games}
+\begin{statement}
+  Consider an $m$-by-$n$ grid of unit squares, indexed by $(i,j)$ with $1 \leq i \leq m$ and $1 \leq j \leq n$. There are $(m-1)(n-1)$ coins, which are initially placed in the squares $(i,j)$ with $1 \leq i \leq m-1$ and $1 \leq j \leq n-1$. If a coin occupies the square $(i,j)$ with $i \leq m-1$ and $j \leq n-1$ and the squares $(i+1,j), (i,j+1)$, and $(i+1,j+1)$ are unoccupied, then a legal move is to slide the coin from $(i,j)$ to $(i+1,j+1)$. How many distinct configurations of coins can be reached starting from the initial configuration by a (possibly empty) sequence of legal moves?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{35}{2020}{B1}{Number theory / modular arithmetic}
+\begin{statement}
+  For a positive integer $n$, define $d(n)$ to be the sum of the digits of $n$ when written in binary (for example, $d(13) = 1+1+0+1=3)$. Let
+  \[
+    S = \sum_{k=1}^{2020} (-1)^{d(k)} k^3.
+  \]
+  Determine $S$ modulo 2020.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{36}{2008}{A2}{Linear algebra}
+\begin{statement}
+  Alan and Barbara play a game in which they take turns filling entries of
+  an initially empty $2008 \times 2008$ array. Alan plays first. At each
+  turn, a player chooses a real number and places it in a vacant entry.
+  The game ends when all the entries are filled. Alan wins if the
+  determinant of the resulting matrix is nonzero; Barbara wins if it is zero.
+  Which player has a winning strategy?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{37}{2025}{B1}{Geometry}
+\begin{statement}
+  Suppose that each point in the plane is colored either red or green, subject to the following condition: For every three noncollinear points $A,B,C$ of the same color, the center of the circle passing through $A,B$ and $C$ is also this color. Prove that all points of the plane are the same color.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{38}{2020}{A2}{Combinatorics and games}
+\begin{statement}
+  Let $k$ be a nonnegative integer. Evaluate
+  \[
+    \sum_{j=0}^k 2^{k-j} \binom{k+j}{j}.
+  \]
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\extra{39}{Extra 2}{Number theory / modular arithmetic}
+\noindent{\small (Three-number version of 2008 A3.)}
+\begin{statement}
+  Start with three positive integers $a, b, c$. At each step, choose two of the current numbers, $x$ and $y$,
+  such that neither divides the other, and replace them with $\gcd(x, y)$ and $\lcm(x, y)$.
+  Prove that this process must terminate, and determine the three integers at termination.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+  WLOG, assume we choose $a, b$ in our first step. Then, we have the integers $\{\gcd(a, b), \lcm(a, b), c\}.$ Since $\gcd(a, b) \mid \lcm(a, b),$ we must choose $c$ and some other number.
+
+  Ignore termination, since when we have $a \mid b$ and choose $(a, b),$ set is invariant.
+
+  Write $a = \prod p_i^{a_i},\ b = \prod p_i^{b_i},\ c = \prod p_i^{c_i}.$ Then, we have set
+  \begin{align*} \left\{
+      \prod p_i^{\min(a_i, b_i)}, \prod p_i^{\max(a_i, b_i)}, \prod p_i^{c_i}.
+    \right\}
+  \end{align*}
+
+  Since $\gcd(a, b) \mid \lcm(a, b),$ we have two choices in our next step.
+
+  \begin{enumerate}
+    \item Choosing $\lcm(a, b)$ and $c,$ we get
+      \begin{align*}
+        \left\{
+          \prod p_i^{\min(a_i, b_i)}, \prod p_i^{\max(a_i, b_i, c_i)}, \prod p_i^{\min(\max(a_i, b_i), c_i)}.
+        \right\}
+      \end{align*}
+  \end{enumerate}
+
+\end{solution}
+\takeaway{}
+
+\putnam{40}{2012}{A1}{Inequalities and optimisation}
+\begin{statement}
+  Let $d_1, d_2, \dots, d_{12}$ be real numbers in the open
+  interval $(1, 12)$. Show that there exist distinct indices $i, j, k$
+  such that $d_i, d_j, d_k$ are the side lengths of an acute triangle.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{41}{2020}{A3}{Analysis and calculus}
+\begin{statement}
+  Let $a_0 = \pi/2$, and let $a_n = \sin(a_{n-1})$ for $n \geq 1$. Determine whether
+  \[
+    \sum_{n=1}^\infty a_n^2
+  \]
+  converges.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{42}{2015}{A3}{Polynomials}
+\begin{statement}
+  Compute
+  \[
+    \log_2 \left( \prod_{a=1}^{2015} \prod_{b=1}^{2015} (1+e^{2\pi i a b/2015}) \right)
+  \]
+  Here $i$ is the imaginary unit (that is, $i^2=-1$).
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{43}{2015}{A1}{Geometry}
+\begin{statement}
+  Let $A$ and $B$ be points on the same branch of the hyperbola $xy=1$. Suppose that $P$ is a point lying between $A$ and $B$ on this hyperbola, such that the area of the triangle $APB$ is as large as possible. Show that the region bounded by the hyperbola and the chord $AP$ has the same area as the region bounded by the hyperbola and the chord $PB$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{44}{2018}{B3}{Number theory / modular arithmetic}
+\begin{statement}
+  Find all positive integers $n < 10^{100}$ for which simultaneously $n$ divides $2^n$, $n-1$ divides $2^n-1$,
+  and $n-2$ divides $2^n - 2$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{45}{2023}{A3}{Analysis and calculus}
+\begin{statement}
+  Determine the smallest positive real number $r$ such that there exist differentiable functions $f\colon \mathbb{R} \to \mathbb{R}$ and
+  $g\colon \mathbb{R} \to \mathbb{R}$ satisfying
+  \begin{enumerate}
+    \item[(a)] $f(0) > 0$,
+    \item[(b)] $g(0) = 0$,
+    \item[(c)] $|f'(x)| \leq |g(x)|$ for all $x$,
+    \item[(d)] $|g'(x)| \leq |f(x)|$ for all $x$, and
+    \item[(e)] $f(r) = 0$.
+  \end{enumerate}
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{46}{2001}{A3}{Polynomials}
+\begin{statement}
+  For each integer $m$, consider the polynomial
+  \[P_m(x)=x^4-(2m+4)x^2+(m-2)^2.\] For what values of $m$ is $P_m(x)$
+  the product of two non-constant polynomials with integer coefficients?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{47}{1994}{A4}{Linear algebra}
+\begin{statement}
+  Let $A$ and $B$ be $2 \times 2$ matrices with integer entries such
+  that $A, A+B, A+2B, A+3B$, and $A+4B$ are all invertible matrices whose
+  inverses have integer entries. Show that $A+5B$ is invertible and that
+  its inverse has integer entries.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{48}{2014}{B2}{Inequalities and optimisation}
+\begin{statement}
+  Suppose that $f$ is a function on the interval $[1,3]$ such that $-1 \leq f(x) \leq 1$ for all $x$ and $\int_1^3 f(x)\,dx = 0$. How large can $\int_1^3 \frac{f(x)}{x}\,dx$ be?
+
+  \,
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{49}{2010}{B2}{Geometry}
+\begin{statement}
+  Given that $A$, $B$, and $C$ are noncollinear points in the plane with integer coordinates
+  such that the distances $AB$, $AC$, and $BC$ are integers, what is the smallest possible value of $AB$?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{50}{2025}{B3}{Number theory / modular arithmetic}
+\begin{statement}
+  Suppose $S$ is a nonempty set of positive integers with the property that if $n$ is in $S$, then every positive divisor of $2025^n -15^n$ is in $S$. Must $S$ contain all positive integers?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{51}{2010}{B3}{Combinatorics and games}
+\begin{statement}
+  There are 2010 boxes labeled $B_1, B_2, \dots, B_{2010}$, and $2010n$ balls have been distributed
+  among them, for some positive integer $n$. You may redistribute the balls by a sequence of moves,
+  each of which consists of choosing an $i$ and moving \emph{exactly} $i$ balls from box $B_i$ into any
+  one other box. For which values of $n$ is it possible to reach the distribution with exactly $n$ balls
+  in each box, regardless of the initial distribution of balls?
+  \medskip
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{52}{2017}{A3}{Analysis and calculus}
+\begin{statement}
+  Let $a$ and $b$ be real numbers with $a<b$, and let $f$ and $g$ be continuous functions from $[a,b]$ to $(0, \infty)$
+  such that $\int_a^b f(x)\,dx = \int_a^b g(x)\,dx$ but $f \neq g$. For every positive integer $n$, define
+  \[
+    I_n = \int_a^b \frac{(f(x))^{n+1}}{(g(x))^n}\,dx.
+  \]
+  Show that $I_1, I_2, I_3, \dots$ is an increasing sequence with $\lim_{n \to \infty} I_n = \infty$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{53}{2019}{A3}{Polynomials}
+\begin{statement}
+  Given real numbers $b_0, b_1, \dots, b_{2019}$ with $b_{2019} \neq 0$, let $z_1,z_2,\dots,z_{2019}$ be
+  the roots in the complex plane of the polynomial
+  \[
+    P(z) = \sum_{k=0}^{2019} b_k z^k.
+  \]
+  Let $\mu = (|z_1| + \cdots + |z_{2019}|)/2019$ be the average of the distances from $z_1,z_2,\dots,z_{2019}$ to the origin. Determine the largest constant $M$ such that $\mu \geq M$ for all choices of $b_0,b_1,\dots, b_{2019}$ that satisfy
+  \[
+    1 \leq b_0 < b_1 < b_2 < \cdots < b_{2019} \leq 2019.
+  \]
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{54}{2021}{B1}{Probability}
+\begin{statement}
+  Suppose that the plane is tiled with an infinite checkerboard of unit squares. If another unit square is dropped on the plane at random with position and orientation independent of the checkerboard tiling, what is the probability that it does not cover any of the corners of the squares of the checkerboard?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{55}{2014}{B3}{Linear algebra}
+\begin{statement}
+  Let $A$ be an $m \times n$ matrix with rational entries.
+  Suppose that there are at least $m+n$ distinct prime numbers among the absolute values of the entries of $A$. Show that the rank of $A$ is at least 2.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{56}{2021}{B2}{Inequalities and optimisation}
+\begin{statement}
+  Determine the maximum value of the sum
+  \[
+    S = \sum_{n=1}^\infty \frac{n}{2^n} (a_1 a_2 \cdots a_n)^{1/n}
+  \]
+  over all sequences $a_1, a_2, a_3, \cdots$ of nonnegative real numbers satisfying
+  \[
+    \sum_{k=1}^\infty a_k = 1.
+  \]
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{57}{2013}{B1}{Sequences and telescoping}
+\begin{statement}
+  For positive integers $n$, let the numbers $c(n)$ be determined by
+  the rules $c(1) = 1$, $c(2n) = c(n)$, and $c(2n+1) = (-1)^n c(n)$.
+  Find the value of
+  \[
+    \sum_{n=1}^{2013} c(n) c(n+2).
+  \]
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{58}{2012}{B3}{Combinatorics and games}
+\begin{statement}
+  A round-robin tournament of $2n$ teams lasted for $2n-1$ days, as follows.
+  On each day, every team played one game against another team, with one team winning
+  and one team losing in each of the $n$ games. Over the course of the tournament,
+  each team played every other team exactly once. Can one necessarily choose
+  one winning team from each day without choosing any team more than once?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{59}{2011}{A3}{Analysis and calculus}
+\begin{statement}
+  Find a real number $c$ and a positive number $L$ for which
+  \[
+    \lim_{r\to\infty} \frac{r^c \int_0^{\pi/2} x^r \sin x \,dx}{\int_0^{\pi/2} x^r \cos x \,dx} = L.
+  \]
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{60}{2013}{A3}{Polynomials}
+\begin{statement}
+  Suppose that the real numbers $a_0, a_1, \dots, a_n$ and
+  $x$, with $0 < x < 1$, satisfy
+  \[
+    \frac{a_0}{1-x} + \frac{a_1}{1-x^2} + \cdots + \frac{a_n}{1 - x^{n+1}} = 0.
+  \]
+  Prove that there exists a real number $y$ with $0 < y < 1$ such that
+  \[
+    a_0 + a_1 y + \cdots + a_n y^n = 0.
+  \]
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{61}{2020}{B3}{Probability}
+\begin{statement}
+  Let $x_0 = 1$, and let $\delta$ be some constant satisfying $0 < \delta < 1$. Iteratively, for $n=0,1,2,\dots$, a point $x_{n+1}$ is chosen uniformly from the interval $[0, x_n]$. Let $Z$ be the smallest value of $n$ for which $x_n < \delta$.
+  Find the expected value of $Z$, as a function of $\delta$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{62}{2015}{B3}{Linear algebra}
+\begin{statement}
+  Let $S$ be the set of all $2 \times 2$ real matrices
+  \[
+    M =
+    \begin{pmatrix} a & b \\
+      c & d
+    \end{pmatrix}
+  \]
+  whose entries $a,b,c,d$ (in that order) form an arithmetic progression. Find all matrices $M$ in $S$ for which there is some integer $k>1$ such that $M^k$ is also in $S$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{63}{2014}{A3}{Sequences and telescoping}
+\begin{statement}
+  Let $a_0 = 5/2$ and $a_k = a_{k-1}^2 - 2$ for $k \geq 1$. Compute
+  \[
+    \prod_{k=0}^\infty \left(1 - \frac{1}{a_k} \right)
+  \]
+  in closed form.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{64}{2018}{A2}{Linear algebra}
+\begin{statement}
+  Let $S_1, S_2, \dots, S_{2^n-1}$ be the nonempty subsets of $\{1,2,\dots,n\}$ in some order, and let
+  $M$ be the $(2^n-1) \times (2^n-1)$ matrix whose $(i,j)$ entry is
+  \[
+    m_{ij} =
+    \begin{cases} 0 & \text{if }S_i \cap S_j = \emptyset; \\
+      1 & \text{otherwise.}
+    \end{cases}
+  \]
+  Calculate the determinant of $M$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{65}{2018}{A3}{Inequalities and optimisation}
+\begin{statement}
+  Determine the greatest possible value of $\sum_{i=1}^{10} \cos(3x_i)$ for real numbers $x_1,x_2,\dots,x_{10}$
+  satisfying $\sum_{i=1}^{10} \cos(x_i) = 0$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{66}{2011}{A4}{Linear algebra}
+\begin{statement}
+  For which positive integers $n$ is there an $n \times n$ matrix
+  with integer entries such that every dot product of a row with itself is
+  even, while every dot product of two different rows is odd?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{67}{2023}{B3}{Probability}
+\begin{statement}
+  A sequence $y_1,y_2,\dots,y_k$ of real numbers is called \emph{zigzag} if $k=1$, or if $y_2-y_1, y_3-y_2, \dots, y_k-y_{k-1}$ are nonzero and alternate in sign. Let $X_1,X_2,\dots,X_n$ be chosen independently from the uniform distribution on $[0,1]$. Let $a(X_1,X_2,\dots,X_n)$ be the largest value of $k$ for which there exists an increasing sequence of integers $i_1,i_2,\dots,i_k$ such that $X_{i_1},X_{i_2},\dots,X_{i_k}$ is zigzag. Find the expected value of $a(X_1,X_2,\dots,X_n)$ for $n \geq 2$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{68}{2010}{B4}{Polynomials}
+\begin{statement}
+  Find all pairs of polynomials $p(x)$ and $q(x)$ with real coefficients for which
+  \[
+    p(x) q(x+1) - p(x+1) q(x) = 1.
+  \]
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{69}{2022}{A2}{Polynomials}
+\begin{statement}
+  Let $n$ be an integer with $n \geq 2$. Over all real polynomials $p(x)$ of degree $n$, what is the largest possible number of negative coefficients of $p(x)^2$?
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{70}{2014}{A5}{Polynomials}
+\begin{statement}
+  Let
+  \[
+    P_n(x) = 1 + 2 x  + 3 x^2 + \cdots + n x^{n-1}.
+  \]
+  Prove that the polynomials $P_j(x)$
+  and $P_k(x)$ are relatively prime
+  for all positive integers $j$ and $k$ with $j \neq k$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{71}{2016}{B4}{Linear algebra}
+\begin{statement}
+  Let $A$ be a $2n \times 2n$ matrix, with entries chosen independently at random. Every entry is chosen to be 0 or 1, each with probability $1/2$. Find the expected value of $\det(A-A^t)$ (as a function of $n$), where $A^t$ is the transpose of $A$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+
+\putnam{72}{2014}{A4}{Probability}
+\begin{statement}
+  Suppose $X$ is a random variable that takes on only nonnegative integer values,
+  with $E\left[ X \right] = 1$, $E\left[ X^2 \right] = 2$, and $E \left[ X^3 \right] = 5$.
+  (Here $E\left[ y \right]$ denotes the expectation of the random variable $Y$.)
+  Determine the smallest possible value of the probability of the event $X=0$.
+\end{statement}
+\begin{scratch}
+
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{}
+\newpage
+
+\section{Appendix: problems already worked}
+\noindent Not part of the sequence. Re-read the takeaways the night before the exam.
+
+\putnam{}{2011}{A2}{Sequences and telescoping}
 \begin{statement}
   Let $a_1,a_2,\dots$ and $b_1,b_2,\dots$ be sequences of positive
   real numbers such that $a_1 = b_1 = 1$ and $b_n = b_{n-1} a_n - 2$ for
@@ -147,7 +1498,7 @@ then type your work below it.
   Deleting the $-2$ makes the term telescope, so products that nearly telescope are looking for telescoping sums.
 }
 
-\putnam{2016}{B1}
+\putnam{}{2016}{B1}{Sequences and telescoping}
 \begin{statement}
   Let $x_0,x_1,x_2,\dots$ be the sequence such that $x_0=1$ and for $n \geq 0$,
   \[
@@ -206,78 +1557,7 @@ then type your work below it.
 \end{solution}
 \takeaway{}
 
-\putnam{2013}{B1}
-\begin{statement}
-  For positive integers $n$, let the numbers $c(n)$ be determined by
-  the rules $c(1) = 1$, $c(2n) = c(n)$, and $c(2n+1) = (-1)^n c(n)$.
-  Find the value of
-  \[
-    \sum_{n=1}^{2013} c(n) c(n+2).
-  \]
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2014}{A3}
-\begin{statement}
-  Let $a_0 = 5/2$ and $a_k = a_{k-1}^2 - 2$ for $k \geq 1$. Compute
-  \[
-    \prod_{k=0}^\infty \left(1 - \frac{1}{a_k} \right)
-  \]
-  in closed form.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2020}{A2}
-\begin{statement}
-  Let $k$ be a nonnegative integer. Evaluate
-  \[
-    \sum_{j=0}^k 2^{k-j} \binom{k+j}{j}.
-  \]
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2019}{B2}
-\begin{statement}
-  For all $n \geq 1$, let
-  \[
-    a_n = \sum_{k=1}^{n-1} \frac{\sin \left( \frac{(2k-1)\pi}{2n} \right)}{\cos^2 \left( \frac{(k-1)\pi}{2n} \right) \cos^2 \left( \frac{k\pi}{2n} \right)}.
-  \]
-  Determine
-  \[
-    \lim_{n \to \infty} \frac{a_n}{n^3}.
-  \]
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\newpage
-
-\section{Modular arithmetic with a factoring step}
-
-\putnam{2018}{A1}
+\putnam{}{2018}{A1}{Number theory / modular arithmetic}
 \begin{statement}
   Find all ordered pairs $(a,b)$ of positive integers for which
   \[
@@ -322,87 +1602,7 @@ then type your work below it.
 \end{solution}
 \takeaway{}
 
-\putnam{2020}{A1}
-\begin{statement}
-  How many positive integers $N$ satisfy all of the following three conditions?
-  \begin{enumerate}
-    \item[(i)] $N$ is divisible by 2020.
-    \item[(ii)] $N$ has at most 2020 decimal digits.
-    \item[(iii)] The decimal digits of $N$ are a string of consecutive ones followed by a string of consecutive zeros.
-  \end{enumerate}
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2017}{B2}
-\begin{statement}
-  Suppose that a positive integer $N$ can be expressed as the sum of $k$ consecutive positive integers
-  \[
-    N = a + (a+1) +(a+2) + \cdots + (a+k-1)
-  \]
-  for $k=2017$ but for no other values of $k>1$. Considering all positive integers $N$ with this property,
-  what is the smallest positive integer $a$ that occurs in any of these expressions?
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2019}{A1}
-\begin{statement}
-  Determine all possible values of the expression
-  \[
-    A^3+B^3+C^3-3ABC
-  \]
-  where $A, B$, and $C$ are nonnegative integers.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2011}{B2}
-\begin{statement}
-  Let $S$ be the set of all ordered triples $(p,q,r)$ of prime
-  numbers for which at least one rational number $x$ satisfies $px^2 + qx +
-  r =0$. Which primes appear in seven or more elements of $S$?
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2023}{B2}
-\begin{statement}
-  For each positive integer $n$, let $k(n)$ be the number of ones in the binary representation of $2023 \cdot n$. What is the minimum value of $k(n)$?
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\newpage
-
-\section{Asymptotic and Taylor estimates}
-
-\putnam{2023}{A1}
+\putnam{}{2023}{A1}{Analysis and calculus}
 \begin{statement}
   For a positive integer $n$, let $f_n(x) = \cos(x) \cos(2x) \cos(3x) \cdots \cos(nx)$. Find the smallest $n$ such that $|f_n''(0)| > 2023$.
 \end{statement}
@@ -445,229 +1645,7 @@ then type your work below it.
 \end{solution}
 \takeaway{}
 
-\putnam{2021}{A2}
-\begin{statement}
-  For every positive real number $x$, let
-  \[
-    g(x) = \lim_{r \to 0} ((x+1)^{r+1} - x^{r+1})^{\frac{1}{r}}.
-  \]
-  Find $\lim_{x \to \infty} \frac{g(x)}{x}$.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2016}{A2}
-\begin{statement}
-  Given a positive integer $n$, let $M(n)$ be the largest integer $m$ such that
-  \[
-    \binom{m}{n-1} > \binom{m-1}{n}.
-  \]
-  Evaluate
-  \[
-    \lim_{n \to \infty} \frac{M(n)}{n}.
-  \]
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2020}{A3}
-\begin{statement}
-  Let $a_0 = \pi/2$, and let $a_n = \sin(a_{n-1})$ for $n \geq 1$. Determine whether
-  \[
-    \sum_{n=1}^\infty a_n^2
-  \]
-  converges.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2011}{A3}
-\begin{statement}
-  Find a real number $c$ and a positive number $L$ for which
-  \[
-    \lim_{r\to\infty} \frac{r^c \int_0^{\pi/2} x^r \sin x \,dx}{\int_0^{\pi/2} x^r \cos x \,dx} = L.
-  \]
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\newpage
-
-\section{Parity, colouring and pairing strategies}
-
-\putnam{2018}{B1}
-\begin{statement}
-  Let $\mathcal{P}$ be the set of vectors defined by
-  \[
-    \mathcal{P} = \left\{ \left.
-      \begin{pmatrix} a \\ b
-    \end{pmatrix} \right| 0 \leq a \leq 2, 0 \leq b \leq 100, \text{ and } a,b \in \mathbb{Z} \right\}.
-  \]
-  Find all $\mathbf{v} \in \mathcal{P}$ such that the set $\mathcal{P} \setminus \{ \mathbf{v} \}$ obtained by omitting
-  vector $\mathbf{v}$ from $\mathcal{P}$ can be partitioned into two sets of equal size and equal sum.
-\end{statement}
-\begin{scratch}
-  We want to be able to partition $\mathcal P \setminus \{v\}$, where $v = (v_1, v_2) \in \mathcal P$ into two sets of equal size and equal sum.
-
-  The sum over $\mathcal P$ satisfies
-  \[
-    S= (3 \cdot 101, 50 \cdot 101 \cdot 3) = (303, 15150),
-  \]
-  meaning our two sets of size $151$ must have sum
-  \[
-    (303/2 - v_1/2, 7575 - v_2 / 2).
-  \]
-  Since the sum of both partitions must be integral, we know $v_1$ must be odd, and $v_2$ must be even. Hence, $v_1 = 1$. Therefore, if $v = (1, 2k)$, each partition must have sum
-  \[
-    (151, 7575 - k),
-  \]
-  where $0 \leq k \leq 50$.
-
-  After selecting this $v$, we have $100$ vectors left with first coordinate $1$.
-
-  Pairing $(0, b)$ with $(0, 100 - b)$, for $i \in \{0, 1\}$ we can construct sets
-  \[
-    A_i = \{(0, b), (0, 100 - b), (2, b),  (2, 100 - b) : 0 \leq b < 50, \ b \equiv i \mod 2\},
-  \]
-  with sum $S = (100, 5000)$. It remains to allocate $(0, 50)$, $(2, 50)$ and $(1, x)$ for $x \in \{0, \ldots, 100\} \setminus \{v\}$.
-
-  Assign $(0, 50)$ to $A_0$ and $(2, 50)$ to $A_1$, meaning we still need $51$ in the first coordinate, and $2525 - k $ in the second coordinate for $A_0$, and $49$ in the first coordinate, and $2525 - k$ in the second. This is impossible if we assign equal numbers of vectors.
-
-  Thus, assign both $(0, 50)$ and $(2, 50)$ to $A_0$, meaning we need $2475 - k$ in the second coordinate (from 49 vectors) for $A_0$, and $2575 - k$ in the second coordinate for $A_1$ (from 51 vectors). Thus, our problem reduces to selecting a set of $49$ elements from \[\{0, 1, \ldots, 100\} \setminus \{2k\}\] with sum $2475 - k$.
-
-  \begin{enumerate}
-    \item If $k = 50$
-
-    \item Otherwise, WLOG assume $k > 25$. For $0 \leq b < 50$, $b \neq 100 - 2k$, we can construct $49$ pairs $(0, 100 - b)$ that sum to $100$, and a pair $(100 - 2k, 50)$ that sums to $150 - 2k$.
-
-      Distribute $24$ pairs that sum to $100$ each to $A_0$ and $A_1$,  leaving pair $(75 -k, 25 + k)$ alone, meaning we have a remaining sum of $75 - k$ and $175 - k$ from $1$ and $3$ respectively.
-
-      then, allocate $75 - k$ to $A_0$, and $\{25 + k, 100 - 2k, 50\}$ to $A_1$, concluding the construction.
-  \end{enumerate}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2019}{B1}
-\begin{statement}
-  Denote by $\mathbb{Z}^2$ the set of all points $(x,y)$ in the plane with integer coordinates. For each integer $n \geq 0$, let $P_n$ be the subset of $\mathbb{Z}^2$ consisting of the point $(0,0)$ together with all points $(x,y)$ such that $x^2 + y^2 = 2^k$ for some integer $k \leq n$. Determine, as a function of $n$, the number of four-point subsets of $P_n$ whose elements are the vertices of a square.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2010}{B2}
-\begin{statement}
-  Given that $A$, $B$, and $C$ are noncollinear points in the plane with integer coordinates
-  such that the distances $AB$, $AC$, and $BC$ are integers, what is the smallest possible value of $AB$?
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2020}{B2}
-\begin{statement}
-  Let $k$ and $n$ be integers with $1 \leq k < n$. Alice and Bob play a game with $k$ pegs in a line of $n$ holes. At the beginning of the game, the pegs occupy the $k$ leftmost holes. A legal move consists of moving a single peg
-  to any vacant hole that is further to the right. The players alternate moves, with Alice playing first. The game ends when the pegs are in the $k$ rightmost holes, so whoever is next to play cannot move and therefore loses. For what values
-  of $n$ and $k$ does Alice have a winning strategy?
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2016}{A4}
-\begin{statement}
-  Consider a $(2m-1) \times (2n-1)$ rectangular region, where $m$ and $n$ are integers such that $m, n \geq 4$. This region is to be tiled using tiles of the two types shown:
-  \[
-    \setlength{\unitlength}{4144sp}%
-    %
-    \begingroup\makeatletter\ifx\SetFigFont\undefined%
-    \gdef\SetFigFont#1#2#3#4#5{%
-      \reset@font\fontsize{#1}{#2pt}%
-      \fontfamily{#3}\fontseries{#4}\fontshape{#5}%
-    \selectfont}%
-    \fi\endgroup%
-    \begin{picture}(2724,924)(1339,-1423)
-      \thinlines
-      {\put(1351,-511){\line( 0,-1){900}}
-        \put(1351,-1411){\line( 1, 0){450}}
-        \put(1801,-1411){\line( 0, 1){450}}
-        \put(1801,-961){\line( 1, 0){450}}
-        \put(2251,-961){\line( 0, 1){450}}
-        \put(2251,-511){\line(-1, 0){900}}
-      }%
-      {\multiput(1351,-961)(128.57143,0.00000){4}{\line( 1, 0){ 64.286}}
-        \multiput(1801,-961)(0.00000,128.57143){4}{\line( 0, 1){ 64.286}}
-      }%
-      {\put(2701,-961){\line( 0,-1){450}}
-        \put(2701,-1411){\line( 1, 0){900}}
-        \put(3601,-1411){\line( 0, 1){450}}
-        \put(3601,-961){\line( 1, 0){450}}
-        \put(4051,-961){\line( 0, 1){450}}
-        \put(4051,-511){\line(-1, 0){900}}
-        \put(3151,-511){\line( 0,-1){450}}
-        \put(3151,-961){\line(-1, 0){450}}
-      }%
-      {\multiput(3151,-1411)(0.00000,128.57143){4}{\line( 0, 1){ 64.286}}
-        \multiput(3151,-961)(128.57143,0.00000){4}{\line( 1, 0){ 64.286}}
-        \multiput(3601,-961)(0.00000,128.57143){4}{\line( 0, 1){ 64.286}}
-      }%
-    \end{picture}%
-  \]
-  (The dotted lines divide the tiles into $1 \times 1$ squares.)
-  The tiles may be rotated and reflected, as long as their sides are parallel to the sides
-  of the rectangular region. They must all fit within the region, and they must cover it completely without overlapping.
-
-  What is the minimum number of tiles required to tile the region?
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\newpage
-
-\section{AM--GM and Cauchy--Schwarz}
-
-\putnam{2010}{B1}
+\putnam{}{2010}{B1}{Inequalities and optimisation}
 \begin{statement}
   Is there an infinite sequence of real numbers $a_1, a_2, a_3, \dots$ such that
   \[
@@ -690,67 +1668,7 @@ then type your work below it.
 \end{solution}
 \takeaway{Disproving easier than proving, so lean on that direction. Don't use AM-GM when not strictly non-negative. Cauchy-Scwhwartz holds for infinite series.}
 
-\putnam{2017}{A3}
-\begin{statement}
-  Let $a$ and $b$ be real numbers with $a<b$, and let $f$ and $g$ be continuous functions from $[a,b]$ to $(0, \infty)$
-  such that $\int_a^b f(x)\,dx = \int_a^b g(x)\,dx$ but $f \neq g$. For every positive integer $n$, define
-  \[
-    I_n = \int_a^b \frac{(f(x))^{n+1}}{(g(x))^n}\,dx.
-  \]
-  Show that $I_1, I_2, I_3, \dots$ is an increasing sequence with $\lim_{n \to \infty} I_n = \infty$.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2021}{B2}
-\begin{statement}
-  Determine the maximum value of the sum
-  \[
-    S = \sum_{n=1}^\infty \frac{n}{2^n} (a_1 a_2 \cdots a_n)^{1/n}
-  \]
-  over all sequences $a_1, a_2, a_3, \cdots$ of nonnegative real numbers satisfying
-  \[
-    \sum_{k=1}^\infty a_k = 1.
-  \]
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2019}{A3}
-\begin{statement}
-  Given real numbers $b_0, b_1, \dots, b_{2019}$ with $b_{2019} \neq 0$, let $z_1,z_2,\dots,z_{2019}$ be
-  the roots in the complex plane of the polynomial
-  \[
-    P(z) = \sum_{k=0}^{2019} b_k z^k.
-  \]
-  Let $\mu = (|z_1| + \cdots + |z_{2019}|)/2019$ be the average of the distances from $z_1,z_2,\dots,z_{2019}$ to the origin. Determine the largest constant $M$ such that $\mu \geq M$ for all choices of $b_0,b_1,\dots, b_{2019}$ that satisfy
-  \[
-    1 \leq b_0 < b_1 < b_2 < \cdots < b_{2019} \leq 2019.
-  \]
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\newpage
-
-\section{Extremal principle}
-
-\putnam{2016}{B3}
+\putnam{}{2016}{B3}{Geometry}
 \begin{statement}
   Suppose that $S$ is a finite set of points in the plane such that the area of triangle
   $\triangle ABC$ is at most 1 whenever $A$, $B$, and $C$ are in $S$. Show that there exists a triangle of area 4 that (together with its interior) covers the set $S$.
@@ -798,68 +1716,7 @@ then type your work below it.
 \end{solution}
 \takeaway{Weird geometry with finite sets, try extremal principle. Simple area checks over weird shit.}
 
-\putnam{2013}{A2}
-\begin{statement}
-  Let $S$ be the set of all positive integers that are \emph{not} perfect squares. For $n$ in $S$, consider choices of integers
-  $a_1, a_2, \dots, a_r$ such that $n < a_1<  a_2 < \cdots < a_r$
-  and $n \cdot a_1 \cdot a_2 \cdots a_r$ is a perfect square, and
-  let $f(n)$ be the minumum of $a_r$ over all such choices. For example,
-  $2 \cdot 3 \cdot 6$ is a perfect square, while $2 \cdot 3$, $2 \cdot 4$,
-  $2 \cdot 5$, $2 \cdot 3 \cdot 4$, $2 \cdot 3 \cdot 5$, $2 \cdot 4 \cdot 5$, and $2 \cdot 3 \cdot 4 \cdot 5$ are not, and so $f(2) = 6$.
-  Show that the function $f$ from $S$ to the integers is one-to-one.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2015}{A1}
-\begin{statement}
-  Let $A$ and $B$ be points on the same branch of the hyperbola $xy=1$. Suppose that $P$ is a point lying between $A$ and $B$ on this hyperbola, such that the area of the triangle $APB$ is as large as possible. Show that the region bounded by the hyperbola and the chord $AP$ has the same area as the region bounded by the hyperbola and the chord $PB$.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2018}{A3}
-\begin{statement}
-  Determine the greatest possible value of $\sum_{i=1}^{10} \cos(3x_i)$ for real numbers $x_1,x_2,\dots,x_{10}$
-  satisfying $\sum_{i=1}^{10} \cos(x_i) = 0$.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2014}{B2}
-\begin{statement}
-  Suppose that $f$ is a function on the interval $[1,3]$ such that $-1 \leq f(x) \leq 1$ for all $x$ and $\int_1^3 f(x)\,dx = 0$. How large can $\int_1^3 \frac{f(x)}{x}\,dx$ be?
-
-  \,
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\newpage
-
-\section{Determinant tricks}
-
-\putnam{2014}{A2}
+\putnam{}{2014}{A2}{Linear algebra}
 \begin{statement}
   Let $A$ be the $n \times n$ matrix whose entry in the $i$-th row and $j$-th column is
   \[
@@ -905,516 +1762,48 @@ then type your work below it.
 \end{solution}
 \takeaway{}
 
-\putnam{2018}{A2}
+\extra{}{Extra}{Probability}
 \begin{statement}
-  Let $S_1, S_2, \dots, S_{2^n-1}$ be the nonempty subsets of $\{1,2,\dots,n\}$ in some order, and let
-  $M$ be the $(2^n-1) \times (2^n-1)$ matrix whose $(i,j)$ entry is
-  \[
-    m_{ij} =
-    \begin{cases} 0 & \text{if }S_i \cap S_j = \emptyset; \\
-      1 & \text{otherwise.}
-    \end{cases}
-  \]
-  Calculate the determinant of $M$.
+  Choose $2n$ distinct points on a circle. Partition them uniformly at random into $n$ unordered pairs,
+  and join the two points of each pair with a chord. Find the expected number of pairs of chords that intersect.
 \end{statement}
 \begin{scratch}
-
 \end{scratch}
 \begin{solution}
+  Let $X_n$ be the random variable denoting the expected number of pairs of chords that intersect, unordered. Then, let $\{S_i\}_{i = 1}^{2n}$ denote the RV for the number of chords that the chord formed by the $i$-th point intersects.
 
+  Then, since every chord is counted twice, and each chord's intersections are in turn counted twice, we know
+  \begin{align*}
+    X_n = \dfrac{1}{4}\sum_{i = 1}^{2n} S_i \Rightarrow \mathbb E[X_n] = \dfrac{n}{2} \mathbb E[S],
+  \end{align*}
+  where $S$ is the random variable for the number of intersections for an arbitrary point.
+
+  Partition $S$ on the distance of the given point $x$ from its opposing point, $p,$ yielding
+  \begin{align*}
+    \mathbb E[S] = \sum_{i = 1}^{n} \mathbb E[S \mid \dist{x, p} = i] \cdot \mathbb P(\dist{x, p} = i).
+  \end{align*}
+
+  Assume $\dist(x, p) = k + 1.$ We want to find the expected number of points (out of the $k$) that cross the line segment. Via the linearity of expectation, this quantity is $$\mathbb E[S \mid \dist(x, p) = k + 1] = k \mathbb P(\text{single point matched with a point across}) = k \cdot \dfrac{2n - 2 - k}{2n - 3}.$$
+
+  The probability that they are a distance of $j$ apart is $2/(2n - 1)$ if $j \neq n,$ and $1/(2n - 1)$ otherwise. Therefore, we have
+  \begin{align*}
+    \mathbb E[S] &= \dfrac{1}{2n - 1} \cdot \dfrac{(n - 1)^2}{2n - 3} + \dfrac{2}{2n - 1}\sum_{i = 1}^{n - 1} \dfrac{(i - 1)(2n - 1 - i)}{2n - 3} \\
+    &= \dfrac{1}{(2n - 1)(2n - 3)}\left[(n - 1)^2 + 2\sum_{k = 0}^{n - 2} k(2n - 2 - k)\right].
+  \end{align*}
+  Now,
+  \begin{align*}
+    \sum_{k = 0}^{n - 2} k(2n - 2 - k) &= (2n - 2)\cdot\dfrac{(n - 2)(n - 1)}{2} - \dfrac{(n - 2)(n - 1)(2n - 3)}{6} \\
+    &= \dfrac{(n - 1)(n - 2)}{6}\left[3(2n - 2) - (2n - 3)\right] = \dfrac{(n - 1)(n - 2)(4n - 3)}{6},
+  \end{align*}
+  so the bracket is
+  \begin{align*}
+    (n - 1)^2 + \dfrac{(n - 1)(n - 2)(4n - 3)}{3} = \dfrac{(n - 1)\left(4n^2 - 8n + 3\right)}{3} = \dfrac{(n - 1)(2n - 1)(2n - 3)}{3}.
+  \end{align*}
+  Hence $\mathbb E[S] = \dfrac{n - 1}{3}$, and
+  \begin{align*}
+    \mathbb E[X_n] = \dfrac{n}{2}\cdot\dfrac{n - 1}{3} = \boxed{\dfrac{n(n - 1)}{6}}.
+  \end{align*}
 \end{solution}
-\takeaway{}
-
-\putnam{2017}{A2}
-\begin{statement}
-  Let $Q_0(x) = 1$, $Q_1(x) = x$, and
-  \[
-    Q_n(x) = \frac{(Q_{n-1}(x))^2 - 1}{Q_{n-2}(x)}
-  \]
-  for all $n \geq 2$. Show that, whenever $n$ is a positive integer, $Q_n(x)$ is equal to a polynomial with integer coefficients.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2019}{B3}
-\begin{statement}
-  Let $Q$ be an $n$-by-$n$ real orthogonal matrix, and let $u \in \mathbb{R}^n$ be a unit column vector (that is,
-  $u^T u = 1$). Let $P = I - 2uu^T$, where $I$ is the $n$-by-$n$ identity matrix. Show that if $1$ is not an eigenvalue of $Q$, then $1$ is an eigenvalue of $PQ$.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2011}{A4}
-\begin{statement}
-  For which positive integers $n$ is there an $n \times n$ matrix
-  with integer entries such that every dot product of a row with itself is
-  even, while every dot product of two different rows is odd?
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\newpage
-
-\section{Integer-polynomial divisibility}
-
-\putnam{2016}{A1}
-\begin{statement}
-  Find the smallest positive integer $j$ such that for every polynomial $p(x)$ with integer coefficients and for every integer $k$, the integer
-  \[
-    p^{(j)}(k) = \left. \frac{d^j}{dx^j} p(x) \right|_{x=k}
-  \]
-  (the $j$-th derivative of $p(x)$ at $k$) is divisible by 2016.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\seeearlier{2019}{A1}
-
-\putnam{2015}{A2}
-\begin{statement}
-  Let $a_0=1$, $a_1=2$, and $a_n=4a_{n-1}-a_{n-2}$ for $n\geq 2$. Find an odd prime factor of $a_{2015}$.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2023}{A2}
-\begin{statement}
-  Let $n$ be an even positive integer. Let $p$ be a monic, real polynomial of degree $2n$; that is to say, $p(x) = x^{2n} + a_{2n-1} x^{2n-1} + \cdots + a_1 x + a_0$ for some real coefficients $a_0, \dots, a_{2n-1}$. Suppose that $p(1/k) = k^2$ for all integers $k$ such that $1 \leq |k| \leq n$. Find all other real numbers $x$ for which $p(1/x) = x^2$.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2010}{B4}
-\begin{statement}
-  Find all pairs of polynomials $p(x)$ and $q(x)$ with real coefficients for which
-  \[
-    p(x) q(x+1) - p(x+1) q(x) = 1.
-  \]
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\newpage
-
-\section{Pigeonhole}
-
-\putnam{2013}{A1}
-\begin{statement}
-  Recall that a regular icosahedron is a convex polyhedron
-  having 12 vertices and 20 faces;
-  the faces are congruent equilateral triangles.
-  On each face of a regular icosahedron is written a nonnegative integer
-  such that the sum of all 20 integers is 39. Show that there are
-  two faces that share a vertex and have the same integer written on them.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2010}{A1}
-\begin{statement}
-  Given a positive integer $n$, what is the largest $k$ such that the
-  numbers $1,2,\dots,n$ can be put into $k$ boxes so that the sum of the numbers
-  in each box is the same? [When $n=8$, the example $\{1,2,3,6\}, \{4,8\}, \{5,7\}$
-  shows that the largest $k$ is \emph{at least} 3.]
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2010}{B3}
-\begin{statement}
-  There are 2010 boxes labeled $B_1, B_2, \dots, B_{2010}$, and $2010n$ balls have been distributed
-  among them, for some positive integer $n$. You may redistribute the balls by a sequence of moves,
-  each of which consists of choosing an $i$ and moving \emph{exactly} $i$ balls from box $B_i$ into any
-  one other box. For which values of $n$ is it possible to reach the distribution with exactly $n$ balls
-  in each box, regardless of the initial distribution of balls?
-  \medskip
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2012}{B3}
-\begin{statement}
-  A round-robin tournament of $2n$ teams lasted for $2n-1$ days, as follows.
-  On each day, every team played one game against another team, with one team winning
-  and one team losing in each of the $n$ games. Over the course of the tournament,
-  each team played every other team exactly once. Can one necessarily choose
-  one winning team from each day without choosing any team more than once?
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\newpage
-
-\section{Auxiliary function with Rolle or MVT}
-
-\putnam{2015}{B1}
-\begin{statement}
-  Let $f$ be a three times differentiable function (defined on $\mathbb{R}$ and real-valued) such that $f$ has at least five distinct real zeros. Prove that $f + 6f' + 12f'' + 8f'''$ has at least two distinct real zeros.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2022}{A1}
-\begin{statement}
-  Determine all ordered pairs of real numbers $(a,b)$ such that the line $y = ax+b$ intersects the curve $y = \ln(1+x^2)$ in exactly one point.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2023}{A3}
-\begin{statement}
-  Determine the smallest positive real number $r$ such that there exist differentiable functions $f\colon \mathbb{R} \to \mathbb{R}$ and
-  $g\colon \mathbb{R} \to \mathbb{R}$ satisfying
-  \begin{enumerate}
-    \item[(a)] $f(0) > 0$,
-    \item[(b)] $g(0) = 0$,
-    \item[(c)] $|f'(x)| \leq |g(x)|$ for all $x$,
-    \item[(d)] $|g'(x)| \leq |f(x)|$ for all $x$, and
-    \item[(e)] $f(r) = 0$.
-  \end{enumerate}
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2014}{A5}
-\begin{statement}
-  Let
-  \[
-    P_n(x) = 1 + 2 x  + 3 x^2 + \cdots + n x^{n-1}.
-  \]
-  Prove that the polynomials $P_j(x)$
-  and $P_k(x)$ are relatively prime
-  for all positive integers $j$ and $k$ with $j \neq k$.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\newpage
-
-\section{Roots of unity and complex numbers}
-
-\putnam{2018}{B2}
-\begin{statement}
-  Let $n$ be a positive integer, and let $f_n(z) = n + (n-1) z + (n-2)z^2 + \cdots + z^{n-1}$. Prove that
-  $f_n$ has no roots in the closed unit disk $\{z \in \mathbb{C}\colon |z| \leq 1 \}$.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2013}{B2}
-\begin{statement}
-  Let $C = \bigcup_{N=1}^\infty C_N$, where $C_N$ denotes the set of those `cosine polynomials' of the form
-  \[
-    f(x) = 1 + \sum_{n=1}^N a_n \cos(2 \pi n x)
-  \]
-  for which:
-  \begin{enumerate}
-    \item[(i)]
-      $f(x) \geq 0$ for all real $x$, and
-    \item[(ii)]
-      $a_n = 0$ whenever $n$ is a multiple of $3$.
-  \end{enumerate}
-  Determine the maximum value of $f(0)$ as $f$ ranges through $C$, and
-  prove that this maximum is attained.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2015}{A3}
-\begin{statement}
-  Compute
-  \[
-    \log_2 \left( \prod_{a=1}^{2015} \prod_{b=1}^{2015} (1+e^{2\pi i a b/2015}) \right)
-  \]
-  Here $i$ is the imaginary unit (that is, $i^2=-1$).
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\seeearlier{2019}{A3}
-
-\newpage
-
-\section{Integral symmetry, substitution, swapping sum and integral}
-
-\putnam{2016}{A3}
-\begin{statement}
-  Suppose that $f$ is a function from $\mathbb{R}$ to $\mathbb{R}$ such that
-  \[
-    f(x) + f\left( 1 - \frac{1}{x} \right) = \arctan x
-  \]
-  for all real $x \neq 0$. (As usual, $y = \arctan x$ means $-\pi/2 < y < \pi/2$ and $\tan y = x$.) Find
-  \[
-    \int_0^1 f(x)\,dx.
-  \]
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2020}{B3}
-\begin{statement}
-  Let $x_0 = 1$, and let $\delta$ be some constant satisfying $0 < \delta < 1$. Iteratively, for $n=0,1,2,\dots$, a point $x_{n+1}$ is chosen uniformly from the interval $[0, x_n]$. Let $Z$ be the smallest value of $n$ for which $x_n < \delta$.
-  Find the expected value of $Z$, as a function of $\delta$.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\seeearlier{2011}{A3}
-
-\putnam{2015}{B6}
-\begin{statement}
-  For each positive integer $k$, let $A(k)$ be the number of odd divisors of $k$ in the interval $[1, \sqrt{2k})$. Evaluate
-  \[
-    \sum_{k=1}^\infty (-1)^{k-1} \frac{A(k)}{k}.
-  \]
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\newpage
-
-\section{Generating functions}
-
-\putnam{2022}{B1}
-\begin{statement}
-  Suppose that $P(x) = a_1 x + a_2 x^2 + \cdots + a_n x^n$ is a polynomial with integer coefficients, with $a_1$ odd. Suppose that $e^{P(x)} = b_0 + b_1 x + b_2 x^2 + \cdots$ for all $x$. Prove that $b_k$ is nonzero for all $k \geq 0$.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2020}{B1}
-\begin{statement}
-  For a positive integer $n$, define $d(n)$ to be the sum of the digits of $n$ when written in binary (for example, $d(13) = 1+1+0+1=3)$. Let
-  \[
-    S = \sum_{k=1}^{2020} (-1)^{d(k)} k^3.
-  \]
-  Determine $S$ modulo 2020.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2013}{A3}
-\begin{statement}
-  Suppose that the real numbers $a_0, a_1, \dots, a_n$ and
-  $x$, with $0 < x < 1$, satisfy
-  \[
-    \frac{a_0}{1-x} + \frac{a_1}{1-x^2} + \cdots + \frac{a_n}{1 - x^{n+1}} = 0.
-  \]
-  Prove that there exists a real number $y$ with $0 < y < 1$ such that
-  \[
-    a_0 + a_1 y + \cdots + a_n y^n = 0.
-  \]
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2015}{B4}
-\begin{statement}
-  Let $T$ be the set of all triples $(a,b,c)$ of positive integers for which there exist triangles with side lengths $a,b,c$. Express
-  \[
-    \sum_{(a,b,c) \in T} \frac{2^a}{3^b 5^c}
-  \]
-  as a rational number in lowest terms.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\newpage
-
-\section{Linearity of expectation}
-
-\putnam{2023}{B3}
-\begin{statement}
-  A sequence $y_1,y_2,\dots,y_k$ of real numbers is called \emph{zigzag} if $k=1$, or if $y_2-y_1, y_3-y_2, \dots, y_k-y_{k-1}$ are nonzero and alternate in sign. Let $X_1,X_2,\dots,X_n$ be chosen independently from the uniform distribution on $[0,1]$. Let $a(X_1,X_2,\dots,X_n)$ be the largest value of $k$ for which there exists an increasing sequence of integers $i_1,i_2,\dots,i_k$ such that $X_{i_1},X_{i_2},\dots,X_{i_k}$ is zigzag. Find the expected value of $a(X_1,X_2,\dots,X_n)$ for $n \geq 2$.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2016}{B4}
-\begin{statement}
-  Let $A$ be a $2n \times 2n$ matrix, with entries chosen independently at random. Every entry is chosen to be 0 or 1, each with probability $1/2$. Find the expected value of $\det(A-A^t)$ (as a function of $n$), where $A^t$ is the transpose of $A$.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2014}{A4}
-\begin{statement}
-  Suppose $X$ is a random variable that takes on only nonnegative integer values,
-  with $E\left[ X \right] = 1$, $E\left[ X^2 \right] = 2$, and $E \left[ X^3 \right] = 5$.
-  (Here $E\left[ y \right]$ denotes the expectation of the random variable $Y$.)
-  Determine the smallest possible value of the probability of the event $X=0$.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2020}{A4}
-\begin{statement}
-  Consider a horizontal strip of $N+2$ squares in which the first and the last square are black and the remaining $N$ squares are all white. Choose a white square uniformly at random, choose one of its two neighbors with equal probability,
-  and color this neighboring square black if it is not already black. Repeat this process until all the remaining white squares have only black neighbors. Let $w(N)$ be the expected number of white squares remaining. Find
-  \[
-    \lim_{N \to \infty} \frac{w(N)}{N}.
-  \]
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\putnam{2022}{A4}
-\begin{statement}
-  Suppose that $X_1, X_2, \dots$ are real numbers between 0 and 1 that are chosen independently and uniformly at random. Let $S = \sum_{i=1}^k X_i/2^i$, where $k$ is the least positive integer such that $X_k < X_{k+1}$, or $k = \infty$ if there is no such integer. Find the expected value of $S$.
-\end{statement}
-\begin{scratch}
-
-\end{scratch}
-\begin{solution}
-
-\end{solution}
-\takeaway{}
-
-\newpage
+\takeaway{``Expected number of pairs of X'' $\to$ one indicator per pair of X, not per endpoint. Count crossings as pairs of chords: the 4 endpoints alone decide crossing (1 of 3 pairings), so $\binom n2 \cdot \frac13$ immediately. Needing a $\frac14$ double-counting fix means you counted the wrong objects.}
 
 \end{document}
