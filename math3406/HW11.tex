@@ -140,17 +140,63 @@
         Since $U$ is invariant under $T,$ for all $w \in U$ we have $Tw \in U,$ meaning $\langle Tv, w\rangle = \langle v, u \rangle  = 0$ for some $Tw = u \in U,$ meaning $Tv \in U^\perp.$ Hence, $U^\perp$ is invariant under $T.$ \qed
 
         % T|_U is self-adjoint
-      \item
+      \item Since $T$ is self-adjoint, for all $v \in V$ we know $Tv = T^* v.$ Therefore, for all $u \in U$ we know $T u = T^* u,$ meaning \[
+          T|_U = (T^*)|_{U}.
+        \]
+
+        Thus, it remains to prove that $(T^*)|_{U} = (T|_{U})^*.$ By the definition of the adjoint, we know for all $v, u \in U,$
+        \begin{align*}
+          \langle Tv, u \rangle = \langle T|_{U}v, u \rangle  = \langle v, (T|_{U})^* u \rangle,
+        \end{align*}
+        and hence we get for all $v \in U,$ \[
+          \langle v, (T|_{U})^* u \rangle = \langle v, T^* u\rangle.
+        \]
+
+        Rearranging, we know for all $v, u \in U$ that \[
+          \langle v, (T|_{U})^* u - T^* u \rangle = 0<
+        \]
+        Since $T^* u = Tu \in U,$ we have $(T|_{U})^* u - T^* u \in U,$ forcing \[(T|_{U})^* u - (T^*)|_{U}u = (T|_{U})^* u - T^*u = 0\] for all $u \in U.$
+
+        Hence, for all $u \in U$ we have \[(T|_U)^* u = (T^*)|_{U} u \Rightarrow (T|_U)^* = (T^*)|_U,\]
+        and thus finally \[
+          T|_U = (T|_{U})^*,
+        \]
+        meaning $T|_U$ is self-adjoint.
 
         % T|_{U^perp} is self-adjoint
-      \item
+      \item By part (a), $U^\perp$ is invariant under $T,$ so $T|_{U^\perp}$ is an operator on $U^\perp.$ The argument in part (b) used only that $T$ is self-adjoint and that $U$ is invariant under $T,$ so applying it with $U^\perp$ in place of $U$ gives \[
+          T|_{U^\perp} = (T^*)|_{U^\perp} \quad \text{and} \quad (T|_{U^\perp})^* = (T^*)|_{U^\perp}.
+        \]
+        Hence $T|_{U^\perp} = (T|_{U^\perp})^*,$ meaning $T|_{U^\perp}$ is self-adjoint. \qed
     \end{enumerate}
 \end{enumerate}
 
 \subsection{Evaluating Proofs}
 % Claim: T in L(C^3) with only eigenvalues 2, 3 has T^2 - 5T + 6I = 0.
 
+This argument is invalid, since an eigenvalue $\lambda$ can be a root of the minimal polynomial with multiplicity $> 1.$
+
 \subsection{Using Computers}
 % Claim: columns of A are an orthonormal basis of C^n iff rows are.
+The columns of $A$ are orthonormal iff $A^* A = I,$ and the rows are orthonormal iff $A A^* = I.$ The following code generates random $A \in \mathbb{C}^{n \times n}$ with orthonormal columns (via a QR factorisation of a random complex matrix) and checks both conditions:
+\begin{verbatim}
+import numpy as np
+
+rng = np.random.default_rng(0)
+worst = 0
+for _ in range(10_000):
+    n = rng.integers(1, 10)
+    Z = rng.standard_normal((n, n)) + 1j * rng.standard_normal((n, n))
+    A, _ = np.linalg.qr(Z)                       # columns of A: orthonormal basis of C^n
+    cols = np.abs(A.conj().T @ A - np.eye(n)).max()
+    rows = np.abs(A @ A.conj().T - np.eye(n)).max()
+    worst = max(worst, cols, rows)
+print("max deviation from I over all trials:", worst)
+\end{verbatim}
+which outputs
+\begin{verbatim}
+max deviation from I over all trials: 1.5543122344752192e-15
+\end{verbatim}
+Across $10{,}000$ random trials, $A A^*$ agrees with $I$ up to floating-point error whenever $A^* A = I,$ so the claim appears to be true. This makes sense, for square $A,$ $A^* A = I$ means $A^*$ is a left inverse of $A,$ hence also a right inverse, giving $A A^* = I$ (and the converse follows by the same argument).
 
 \end{document}
