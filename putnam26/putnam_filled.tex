@@ -1,4 +1,4 @@
-% Putnam technique workbook
+
 % Compile with XeLaTeX or LuaLaTeX to get real Arial (pdfLaTeX falls back to Helvetica).
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
@@ -307,12 +307,75 @@ Problems you had already worked are in the appendix, not in the sequence.
   where $A, B$, and $C$ are nonnegative integers.
 \end{statement}
 \begin{scratch}
+  WLOG, force $A \leq B \leq C,$ and write \[
+    A^3 + B^3 + C^3  - 3ABC = \dfrac{1}{2}(A + B + C)[(B - A)^2 + (C - B)^2 + (C - A)^2].
+  \]
+  Then, write $B = k + A,$ and $C = j + B$ for integers $k \geq 0$ and $j \geq 0.$ Then, we get \[
+    A^3 + B^3 + C^3 - 3ABC = (3A + 2k + j)[k^2 + j^2 + kj],
+  \]
+  and rearranging yields
+  \begin{align*}
+    S:=A^3 + B^3 + C^3 - 3ABC = \dfrac{(3A + v)(v^2 + 3j^2)}{4},
+  \end{align*}
+  where $v = 2k + j.$ Now, take cases on $v \bmod 3$:
+  \begin{enumerate}
+    \item If $v \equiv 0 \pmod 3,$ then writing $v = 3M$ for some integer $M \geq 0$ we get \[S = 3^2\dfrac{(A + M)(3M^2 + j^2)}{4}.\] Since $S$ is an integer and $\gcd(4, 9) = 1,$ in this case $S$ is a multiple of $9.$
+    \item Otherwise, if $v \equiv 1 \pmod 3,$ $3A + v \equiv 1 \pmod 3,$ and $v^2 + 3j^2 \equiv 1 \pmod 3,$ meaning $S \equiv 1 \pmod 3$ since $4^{-1} \equiv 1 \pmod 3.$
 
+    \item Similarly, when $v \equiv 2 \pmod 3,$ $3A + v \equiv 2 \pmod 3,$ and $v^2 + 3j^2 \equiv 1 \pmod 3,$ meaning $S \equiv 2 \pmod 3.$
+  \end{enumerate}
+
+  This seems to indicate that we can only not achieve multiples of $3$ that aren't multiples of $9.$
+
+  \paragraph{Show that $x \equiv 1 \pmod 3$ achievable}:
+  For $S = 3M + 1$ for some $M \geq 0,$  we get
+  \[
+    (3A + v)(v^2 + 3j^2) = 3(4M + 1) + 1
+  \]
+
+  Then, set $k = 0, j = 1$ yielding $12A + 4 = 12M + 4,$ meaning $A = M$ is sufficient.
+
+  \paragraph{Show that $x \equiv 2 \pmod 3$ achievable}: For $S = 3M + 2,$ $M \geq 0,$ we get \[
+    (3A + v)(v^2 + 3j^2) = 3(4M + 2) + 2,
+  \]
+  and $k = 1,j = 0$ yields \[
+    12A + 8 = 12M + 8,
+  \]
+  meaning once again $A = M$ is sufficient.
+
+  \paragraph{$x \equiv 0 \pmod 9$ attainable}: Letting $k = 1, j = 1,$ we get \[
+    S = 9(A + 1),
+  \]
+  meaning any multiple of $9$, $x$ with $x > 0$ is attainable. Additionally, $0$ is trivially attainable when $A = B = C.$
+
+  By the cases on $v \bmod 3,$ can never attain anything else. Therefore, etc.
 \end{scratch}
 \begin{solution}
+  \textbf{Answer:} exactly the nonnegative integers $x$ with $x \not\equiv 3, 6 \pmod 9$.
 
+  Write $S = A^3 + B^3 + C^3 - 3ABC$, $s = A + B + C$ and $e = AB + BC + CA$. Then
+  \[
+    S = s\,(A^2 + B^2 + C^2 - e) = s\,(s^2 - 3e).
+  \]
+
+  \emph{Construction.} For every integer $n \geq 0$:
+  \begin{align*}
+    (n, n, n+1) &\mapsto (3n+1)\cdot 1 = 3n + 1, \\
+    (n, n+1, n+1) &\mapsto (3n+2)\cdot 1 = 3n + 2, \\
+    (n, n+1, n+2) &\mapsto (3n+3)\cdot 3 = 9(n+1), \\
+    (n, n, n) &\mapsto 0.
+  \end{align*}
+  Together these give every residue $1, 2 \pmod 3$ and every multiple of $9$.
+
+  \emph{Obstruction.} Suppose $3 \mid S = s(s^2 - 3e)$. Since $3$ is prime, either $3 \mid s$, or $3 \mid s^2 - 3e$, which
+  gives $3 \mid s^2$ and so again $3 \mid s$. Then $3 \mid s^2 - 3e$ as well, so
+  $9 \mid s\,(s^2 - 3e) = S$. Hence $S$ is never $\equiv 3, 6 \pmod 9$.
 \end{solution}
-\takeaway{}
+\takeaway{Determine all values of a polynomial expression $\to$ compute small cases to guess the set, then prove
+  \emph{construction} (explicit families, often consecutive or near-equal inputs) and \emph{obstruction}
+  (a divisibility condition). Symmetric expression $\to$ rewrite in $s = A + B + C$ and $e = AB + BC + CA$ instead
+  of brute-force coordinates. Divisibility by $p$ forcing divisibility by $p^2$ happens when both factors pick up a $p$
+together: here $3 \mid s$ forces $3 \mid s^2 - 3e$.}
 
 \putnam{5}{2004}{B1}{Polynomials}
 \begin{statement}
@@ -329,16 +392,172 @@ Problems you had already worked are in the appendix, not in the sequence.
 
 \end{scratch}
 \begin{solution}
+  Write $r = p/q$ for integers $p, q$ satisfying $\gcd(p, q) = 1$ and $q \geq 1.$ Additionally, let $S_j$ be the $j$-th number in the problem statement.
 
+  First, if $r = 0,$ then the problem is trivial. Hence, assume $r \neq 0.$
+
+  Then, we have
+  \begin{align*}
+    S_j &= c_n r^{j} + c_{n - 1} r^{j - 1} + \ldots + c_{n -j + 1} r \\
+    &= c_n p^j / q^j + c_{n - 1} p^{j - 1} / q^{j - 1} + \ldots + c_{n -j + 1} p /q.
+  \end{align*}
+
+  Therefore, \[
+    q^{j} S_j = c_n p^{j} + c_{n - 1} p^{j - 1} q + \ldots + c_{n -j + 1} pq^{j - 1} \in \mathbb Z.
+  \]
+
+  Similarly, we have \[
+    r^{n - j} S_j = P(r) - (c_{n  - j }r^{n - j} + \ldots + c_0),
+  \]
+  meaning \[
+    p^{n - j} S_j = -(c_{n - j}p^{n - j} + \ldots + c_0 q^{n - j}) \in \mathbb Z.
+  \]
+
+  Therefore, we have integers $x, y$ such that $q^j S_j = x,$ and $p^{n - j}S_j = y.$ Alternatively, we have \[
+    S_j = \dfrac{x}{q^j} = \dfrac{y}{p^{n - j}}.
+  \]
+
+  Restrict our analysis to the case when $1 \leq j < n,$ in which case both denominators have $> 0$ multiplicity. Otherwise, we have $S_n = y \in \mathbb Z$ as required.
+
+  If $|p| = 1,$ then $S_j = y / p^{n-j} = \pm y \in \mathbb Z.$ If $y = 0,$ then $S_j = 0 \in \mathbb Z.$ Hence, assume $|p| \geq 2$ and $y \neq 0.$
+
+  Via prime factorization, write $y = p^{r} Y$ where $r$ is a non-negative integer and $Y$ is an integer satisfying $p \nmid Y.$ If $r \geq n - j,$ then $S_j = p^{r - (n - j)} Y,$ and thus $S_j \in \mathbb Z.$ Otherwise, we have \[
+    p^{n - j - r} x = q^jY.
+  \]
+
+  Since $|p| \geq 2,$ $p$ has some prime factors. Since $\gcd(p, q) = 1,$ $q$ and $p$ have no common prime factors, meaning all prime factors of $p$ (counted with multiplicity) must come from $Y,$ i.e., $p \mid Y.$ This is a contradiction, and hence $r \geq n - j.$ Therefore, $S_j \in \mathbb Z$ for all $1 \leq j \leq n$ as required.
 \end{solution}
-\takeaway{}
+\takeaway{
+  When you see patterns like that, try and match coefficients to the polynomial.
+
+  To show a rational number is an integer, we should bound the denominator from two directions, i.e. show that the denominator has two factors with $\gcd(p, q) = 1.$ Look for expressions of the same number that allow different denominators.
+
+  When a polynomial vanishes, you can split it, each side limits denominator differently.
+
+Check edge cases for primality checkaroonis.}
 
 \putnam{6}{2022}{A1}{Analysis and calculus}
 \begin{statement}
   Determine all ordered pairs of real numbers $(a,b)$ such that the line $y = ax+b$ intersects the curve $y = \ln(1+x^2)$ in exactly one point.
 \end{statement}
 \begin{scratch}
+  We know $(\ln(1 + x^2))' = \dfrac{2x}{1 + x^2},$ and hence \[
+    (\ln(1+x^2))'' = \dfrac{2(1+x^2) - 4x^2}{(1+x^2)^2} = \dfrac{2(1 -x^2)}{(1+x^2)^2},
+  \]
+  meaning point of inflection at $|x| = 1,$ concave down at $|x| > 1,$ concave up at $|x| < 1.$ Also, $\ln(1 + x^2)$ is even.
 
+  First, by symmetry consider only $a > 0$ (deal with $a = 0$ separately).
+
+  Let us look at where the two curves are tangential. For this, we need \[
+    a = \dfrac{2x}{1 + x^2} \Rightarrow ax^2 - 2x + a = 0,
+  \]
+  implying this occurs at \[
+    x = \dfrac{1 \pm \sqrt{1 - a^2}}{a}.
+  \]
+  When $|a| > 1,$ the discriminant $< 0$ and there are no points where the curves have the same gradient.
+
+  Then, to have the same gradient and intersect, we need \[
+    1 \pm \sqrt{1 - a^2} + b = \ln\left(\dfrac{2 \pm 2\sqrt{1 - a^2}}{a^2}\right),
+  \]
+  meaning \[
+    b = \ln\left(2 \pm 2\sqrt{1 - a^2}\right) - 2\ln a - 1 \mp \sqrt{1 - a^2}.
+  \]
+
+  Now, split by cases on $b$:
+  \begin{enumerate}
+    \item When $b > 0,$ since $a > 0$ we are guaranteed to have a point of intersection when $x < 0.$ We can see this by defining \[
+        g(x) =  ax + b - \ln (1 + x^2), \ g \in C^2.
+      \]
+
+      Then, since for all $x < 0,$ we have $1 + x^2 >  1,$ we know $\ln (1 + x^2) > 0,$ meaning for all $x < 0,$ $g(x) < ax + b.$ Therefore, for $x < - b/a,$ $g(x) < 0,$ and $g(0) = b > 0$. By IVT, there must be a point of intersection somewhere in $(-b/a, 0).$
+
+      Looking at the derivatives of $g,$ we have $$
+      g'(x) = a - \dfrac{2x}{1 + x^2} > 0
+      $$
+      for $x < 0,$ meaning $g$ is monotonically increasing for $x < 0,$ and can only have one zero on $x < 0.$
+
+      Hence, we need $(a, b)$ such that there are no points of intersection for $x > 0.$ Looking at $g',$ we have \[
+        g'(x) = \dfrac{a(1+x^2) - 2x}{1 + x^2}.
+      \]
+
+      Looking at the discriminant, when $4 - 4a^2 < 0,$ i.e., $a > 1,$ then $g'(x) > 0$ everywhere. When $a = 1,$ the numerator is $(x - 1)^2 \geq 0$, so $g'(x) \geq 0$ with equality only at $x = 1$; hence $g$ is still strictly increasing. So for $a \geq 1,$ $g(x)$ is strictly increasing. Since $g(0) = b > 0,$ we conclude that in this case, $g$ has no roots for $x > 0.$
+
+      Alternatively, if $0 < a < 1$ then $g$ has stationary points at \[
+        \alpha = \dfrac{1 - \sqrt{1 - a^2}}{a}, \ \beta = \dfrac{1 + \sqrt{1 - a^2}}{a}.
+      \]
+
+      Thus, $g$ is increasing in the interval $(0, \alpha),$ decreasing in the interval $(\alpha, \beta),$ and then increasing on $(\beta, \infty),$ meaning $x = \beta$ is a local minima.
+
+      Therefore, to have no roots $x > 0$ on $g,$ we need $g(\beta) > 0$ (sufficient, and necessary). Substituting this, we have \[
+        a \beta + b - \ln(1 + \beta^2) > 0 \Rightarrow b > \ln(1 + \beta^2) - a\beta,
+      \]
+      and simplifying yields \[
+        b > \ln 2 +  \ln\left(1 + \sqrt{1 - a^2}\right) - 2\ln a - (1 + \sqrt{1 - a^2}),
+      \]
+      meaning when $0 < a < 1,$ we require \[
+        b > \ln 2 +  \ln\left(1 + \sqrt{1 - a^2}\right) - 2\ln a - (1 + \sqrt{1 - a^2}).
+      \]
+    \item When $b < 0,$ since $a > 0$ for $x < 0$ $g$ will never have a root, i.e., $g(x) < 0$ for all $x < 0.$
+
+      Additionally, for $x > 0$ we know $g \to \infty$ as $x \to \infty,$ but $g(0) < 0,$ so by IVT there must be at least one root $x > 0.$
+
+      Once again, if $a \geq 1$ then $g$ is strictly increasing (as shown in the previous case, including $a = 1$), meaning we have a single root.
+
+      Looking at $g',$ we know $x = \alpha$ is a local maximum. If $g(\alpha) \geq 0$ and $g(\beta) \leq 0,$ then $>1$ root.
+
+      Otherwise, if $g(\alpha) < 0$ or $g(\beta) > 0,$ only $1$ root.
+
+      Now $a\alpha = 1 - \sqrt{1 - a^2}$ and $a\beta = 1 + \sqrt{1 - a^2},$ so \[
+        1 + \alpha^2 = \dfrac{a^2 + \left(1 - \sqrt{1 - a^2}\right)^2}{a^2} = \dfrac{2 - 2\sqrt{1 - a^2}}{a^2}, \qquad
+        1 + \beta^2 = \dfrac{2 + 2\sqrt{1 - a^2}}{a^2}.
+      \]
+      Hence, \[
+        g(\alpha) < 0 \iff b < \ln(1 + \alpha^2) - a\alpha = \ln 2 + \ln\left(1 - \sqrt{1 - a^2}\right) - 2\ln a - \left(1 - \sqrt{1 - a^2}\right),
+      \]
+      and \[
+        g(\beta) > 0 \iff b > \ln(1 + \beta^2) - a\beta = \ln 2 + \ln\left(1 + \sqrt{1 - a^2}\right) - 2\ln a - \left(1 + \sqrt{1 - a^2}\right).
+      \]
+      Thus, if $0 < a < 1$ and $b < 0,$ we need \[
+        b < \ln 2 + \ln\left(1 - \sqrt{1 - a^2}\right) - 2\ln a - \left(1 - \sqrt{1 - a^2}\right)
+        \quad\text{or}\quad
+        b > \ln 2 + \ln\left(1 + \sqrt{1 - a^2}\right) - 2\ln a - \left(1 + \sqrt{1 - a^2}\right).
+      \]
+    \item When $b = 0,$ $x = 0$ is a root. For $x < 0,$ $g(x) = ax - \ln(1 + x^2) < 0,$ so there are no roots there.
+      If $a \geq 1,$ $g$ is strictly increasing, so there are no roots with $x > 0.$ If $0 < a < 1,$ $g$ increases on
+      $(0, \alpha),$ so $g(\alpha) > 0$; hence there is no further root if and only if $g(\beta) > 0,$ i.e.\ $0 = b > \ln(1 + \beta^2) - a\beta.$
+  \end{enumerate}
+
+  When $a = 0,$ the line is $y = b$. Since $\ln(1 + x^2)$ is even with a strict minimum $0$ at $x = 0$, it meets $y = b$ in
+  no points for $b < 0$, exactly one point for $b = 0$, and two points $\pm x_0$ for $b > 0$. So $a = 0$ forces $b = 0.$
+
+  \paragraph{Merging the cases.} For $0 < a < 1$ write $s = \sqrt{1 - a^2}$ and
+  \[
+    T_-(a) = \ln(1 + \alpha^2) - a\alpha = \ln\dfrac{2(1 - s)}{a^2} - (1 - s), \qquad
+    T_+(a) = \ln(1 + \beta^2) - a\beta = \ln\dfrac{2(1 + s)}{a^2} - (1 + s).
+  \]
+  Since $a = \dfrac{2\alpha}{1 + \alpha^2}$, we have $T_-(a) = h(\alpha)$ with $h(x) = \ln(1 + x^2) - \dfrac{2x^2}{1 + x^2}.$
+  Now $h(0) = 0$ and $h'(x) = \dfrac{2x(x^2 - 1)}{(1 + x^2)^2} < 0$ on $(0, 1),$ and $0 < \alpha < 1$ (as $\alpha\beta = 1$, $\alpha < \beta$), so $T_-(a) < 0.$
+  Also $g(\alpha) > g(\beta)$ for every $b$ ($g$ decreases on $(\alpha, \beta)$), i.e.\ $T_-(a) < T_+(a).$
+
+  The three cases on $b$ for $0 < a < 1$ now read:
+  \begin{itemize}
+    \item $b > 0$: exactly one point iff $b > T_+(a)$; and $b < T_-(a)$ is impossible since $T_-(a) < 0 < b$;
+    \item $b = 0$: exactly one point iff $0 > T_+(a)$; and $0 < T_-(a)$ is impossible;
+    \item $b < 0$: exactly one point iff $b < T_-(a)$ or $b > T_+(a)$.
+  \end{itemize}
+  So in every case the condition is the single statement $b < T_-(a)$ or $b > T_+(a)$. For $a \geq 1$ every $b$ works
+  (all three cases). Finally, reflecting $x \mapsto -x$ sends the line $y = ax + b$ to $y = -ax + b$ and fixes the curve,
+  so $(a, b)$ works iff $(-a, b)$ does: replace $a$ by $|a|$.
+
+  \paragraph{Answer.} $y = ax + b$ meets $y = \ln(1 + x^2)$ in exactly one point if and only if
+  \begin{itemize}
+    \item $a = b = 0$; or
+    \item $|a| \geq 1$ (any $b$); or
+    \item $0 < |a| < 1$ and, with $s = \sqrt{1 - a^2}$,
+      \[
+        b < \ln\dfrac{2(1 - s)}{a^2} - (1 - s) \quad\text{or}\quad b > \ln\dfrac{2(1 + s)}{a^2} - (1 + s).
+      \]
+  \end{itemize}
 \end{scratch}
 \begin{solution}
 
@@ -352,12 +571,28 @@ Problems you had already worked are in the appendix, not in the sequence.
   and only if $n=1$. [Editor's note: one must assume $f$ is nonconstant.]
 \end{statement}
 \begin{scratch}
+  Assume that $f$ is nonconstant, and $f$ is a polynomial with positive integer coefficients.
 
+  \paragraph{Forward ($\Rightarrow$).} If $f(n) \mid f(f(n) + 1),$ then
+  \[
+    f(1) \equiv f(f(n) + 1) \equiv 0 \pmod{f(n)},
+  \]
+  meaning $f(1) = M f(n)$ for some integer $M$. Since $n > 0$ and $f$ has positive integer coefficients,
+  $f(n), f(1) > 0,$ meaning $M > 0.$ In the case when $n > 1,$ we know $f(n) > f(1),$ so $f(1) = M f(n) > M f(1),$
+  implying $M < 1,$ which is a contradiction. Therefore, $n = 1.$
+
+  \paragraph{Reverse ($\Leftarrow$).} Take $f(f(1) + 1)$ modulo $f(1),$ yielding
+  \[
+    f(f(1) + 1) \equiv f(1) \equiv 0 \pmod{f(1)},
+  \]
+  meaning $f(1) \mid f(f(1) + 1)$ as required.
 \end{scratch}
 \begin{solution}
 
 \end{solution}
-\takeaway{}
+\takeaway{Divisibility involving a polynomial evaluated at a shifted argument $\to$ reduce modulo the divisor: integer
+  polynomials respect congruences, so $f(f(n) + 1) \equiv f(1) \pmod{f(n)}$. Don't ignore positivity: it turns
+divisibility into a size comparison.}
 
 \putnam{8}{2025}{A1}{Number theory / modular arithmetic}
 \begin{statement}
@@ -369,12 +604,82 @@ Problems you had already worked are in the appendix, not in the sequence.
   Prove that $2m_k+1$ and $2n_k+1$ are relatively prime for all but finitely many positive integers $k$.
 \end{statement}
 \begin{scratch}
+  We want to prove there are finitely many $k$ with \[
+    \gcd(2m_{k} + 1, 2n_k + 1) =: g_k > 1.
+  \]
+
+  This also means \[
+    m_k = \dfrac{2m_{k - 1} + 1}{g_{k - 1}}, \ n_k = \dfrac{2n_{k - 1} + 1}{g_{k - 1}}.
+  \]
+
+  Notice that all $g_k$ are odd, meaning all $m_{k}, n_k$ with $k \geq 1$ are odd. We also have \[
+    g_k \mid 2(m_k - n_k) \Rightarrow g_k \mid m_k - n_k,
+  \]
+  since $g_k$ is odd. Hence, there is some integer $M_k$ with \[
+    m_k= n_k + M_k g_k,
+  \]
+  simplifying our recurrence to \[
+    m_k = 2M_{k-1} + \dfrac{2n_{k - 1} + 1}{g_{k - 1}} = 2M_{k - 1} + n_k, \qquad n_k = \dfrac{2n_{k - 1} + 1}{g_k},
+  \]
+  where $g_k = \gcd(2n_k + 1, 2m_k + 1)$ and $M_k = (m_k - n_k) / g_k.$ Tracking the difference, we have \[
+    m_k - n_k = 2M_{k - 1} \Rightarrow M_{k} g_k = 2M_{k - 1} \Rightarrow M_k = \dfrac{2M_{k - 1}}{g_k}.
+  \]
+
+  Since $M_k$ is an integer and $g_k$ is odd, we must have $g_k \mid M_{k - 1},$ specifically the odd component of $M_{k - 1},$ i.e., $|M_{k - 1}|$ monotonically decreasing, try odd part of $M$ as monovariant?
 
 \end{scratch}
 \begin{solution}
+  For $k \geq 0,$ let $g_k$ be the positive integer such that \[
+    g_k = \gcd(2m_k + 1, 2n_k + 1).
+  \]
 
+  Our problem reduces to showing there are a finitely many $g_k$ with $g_k > 1.$ Since $\gcd(a, b)$ divides any linear combination of $a, b,$ we have \[
+    g_k = \gcd(2m_k + 1, 2n_k + 1) \mid 2(m_k - n_k).
+  \]
+
+  Additionally, if $g_k$ to be even, then since $g_k \mid 2m_k + 1,$ this would contradict the parity of $2m_k + 1.$ Hence, $g_k$ is odd, meaning $\gcd(2, g_k) = 1$ and hence $g_k \mid m_k - n_k.$
+
+  Let $M_k$ be the integer such that $m_k - n_k = M_k g_k.$ Plugging this into our recurrence, we have
+  \begin{align*}
+    m_{k + 1} - n_{k + 1} &= \dfrac{2m_k + 1}{g_k} - \dfrac{2n_k + 1}{g_k} \\
+    &= \dfrac{2(m_k - n_k)}{g_k} \\
+    &= 2M_k.
+  \end{align*}
+  Hence, we have \[
+    g_{k + 1}M_{k +  1} = 2M_k \rightarrow M_{k + 1} = \dfrac{2M_k}{g_{k + 1}}.
+  \]
+
+  Next, $M_k \neq 0$ for all $k$. Indeed, $m_0 - n_0 \neq 0$ since $m_0, n_0$ are distinct, and
+  $m_{k + 1} - n_{k + 1} = 2(m_k - n_k)/g_k,$ so by induction $m_k \neq n_k$ and hence $M_k = (m_k - n_k)/g_k \neq 0$ for all $k.$
+
+  Via prime factorization, express the nonzero integer $M_k$ in the form \[
+    M_k = 2^{r_k} O_k,
+  \]
+  for odd integer $O_k$ and integer $r_k \geq 0.$ Then, we have \[
+    2^{r_{k + 1}} O_{k+ 1} = \dfrac{2^{r_k + 1} O_k}{g_{k + 1}} \Rightarrow 2^{r_{k + 1}} O_{k + 1}g_{k + 1} = 2^{r_k + 1} O_k.
+  \]
+  Comparing factors, we get \[
+    O_{k + 1} g_{k + 1} = O_k \Rightarrow O_{k + 1} = \dfrac{O_k}{g_{k + 1}} \Rightarrow |O_{k + 1}| = \dfrac{|O_k|}{g_{k + 1}}.
+  \]
+
+  Let $\eta(k) = |\{\, j : 1 \leq j \leq k,\ g_j > 1 \,\}|$ be the number of indices $j \in [1, k]$ with $g_j > 1.$
+  Each such $g_j$ is odd, so $g_j \geq 3 > 2.$ Then, we have \[
+    |O_{k}| = \dfrac{|O_0|}{\prod_{j = 1}^{k} g_j} \leq \dfrac{|O_0|}{2^{\eta(k)}}.
+  \]
+
+  Since $M_k \neq 0,$ $|O_k|$ is a positive integer. Therefore, we get \[
+    1 \leq |O_k| \leq \dfrac{|O_0|}{2^{\eta(k)}}.
+  \]
+
+  If there were infinitely many $k$ with $g_k > 1,$ then for any threshold $T > 0,$ there is some $K$ with $\eta(K) > T.$ Taking $T = \lg|O_0|,$ there is some $K$ with \[
+    \eta(K) > \lg |O_0| \Rightarrow \dfrac{|O_0|}{2^{\eta(K)}} < 1,
+  \]
+  yielding $1 \leq |O_K| < 1,$ which is a contradiction. Therefore, there are only finitely many $k$ with $g_k > 1,$ meaning $2m_k + 1$ and $2n_k + 1$ are coprime for all but finitely many $k,$ as required.
 \end{solution}
-\takeaway{}
+\takeaway{``All but finitely many'' $\to$ find a monovariant: a positive integer that never increases and strictly
+  drops at every bad step. Here it is the odd part of the difference $m_k - n_k$: doubling leaves it unchanged, and an
+  odd common divisor $g_k > 1$ divides it by at least $3$. The difference itself fails as a monovariant because it can double.
+Really need to remember that the gcd divides any linear combination, e.g.\ $(2m + 1) - (2n + 1) = 2(m - n)$.}
 
 \putnam{9}{2018}{B1}{Combinatorics and games}
 \begin{statement}
@@ -437,9 +742,45 @@ Problems you had already worked are in the appendix, not in the sequence.
   Let $f$ be a three times differentiable function (defined on $\mathbb{R}$ and real-valued) such that $f$ has at least five distinct real zeros. Prove that $f + 6f' + 12f'' + 8f'''$ has at least two distinct real zeros.
 \end{statement}
 \begin{scratch}
-
+  We want some function $g$ such that when we apply Rolle's, we get $f + cf'$ with a zero. For an integrating factor, try \[
+    (e^{\alpha t}f)' = \alpha e^{\alpha t} f + e^{\alpha t} f' = (e^{\alpha t}) (\alpha f + f'),
+  \]
+  so $\alpha = \dfrac{1}{c}.$
 \end{scratch}
 \begin{solution}
+  Assume that differentiable $f$ has distinct zeros $a, b$ with $a < b.$ Then, we know for any real $c \neq 0$ that $g : \mathbb R \to \mathbb R$ with \[
+    g(x) = e^{x/c} f(x)
+  \]
+  also has zeroes on $a$ and $b.$ Hence, by Rolle's theorem on $g$ we can conclude that \[
+    g'(x) = \dfrac{e^{x/c}}{c} \left(f(x) + cf'(x)\right)
+  \]
+  has a zero on the non-zero interval $(a, b).$ Since $e^{x/c} > 0$ everywhere, we know $e^{x/c} /c \neq 0$ for all $x,$ meaning $f + cf'$ has a zero on $(a, b).$
+
+  Therefore, for any real $c \neq 0,$ if differentiable $f$ has at least $k$ distinct zeros $\alpha_1 < \ldots < \alpha_k,$ then applying the above to the $k - 1$ intervals between them implies $f + cf'$ has at least $k - 1$ distinct zeros.
+
+  Applying thrice for three times differentiable $f$ with at least $k$ distinct roots, with nonzero reals
+  $\alpha, \beta, \gamma$ (each intermediate function is differentiable enough for the next step, since $f$ is three
+  times differentiable), we have \[
+    f + \alpha f' + \beta(f' + \alpha f'') + \gamma (f' + \alpha f'' + \beta(f'' + \alpha f'''))
+  \]
+  with at least $k - 3$ roots. Simplifying, we have \[
+    f +(\alpha + \beta + \gamma) f' + (\alpha \beta + \beta \gamma + \alpha \gamma) f'' + \alpha \beta \gamma f'''
+  \]
+  with at least $k - 3$ roots. Thus, we need to find nonzero $\alpha,\beta, \gamma \in \mathbb R$ with
+  \[
+    \alpha + \beta + \gamma = 6, \qquad \alpha\beta + \beta\gamma + \alpha\gamma = 12, \qquad \alpha\beta\gamma = 8.
+  \]
+
+  By Vieta's, these will be the roots of the polynomial $p$ defined as \[
+    p(x) = x^3 - 6x^2 + 12x - 8 = (x - 2)^3,
+  \]
+  so $\alpha = \beta = \gamma = 2$ works: indeed $2 + 2 + 2 = 6,$ $3 \cdot 2^2 = 12$ and $2^3 = 8.$ Explicitly, with
+  $f_0 = f$ and $f_{i+1} = f_i + 2f_i'$ for $i = 0, 1, 2,$ we get
+  \[
+    f_3 = f + 6f' + 12f'' + 8f'''.
+  \]
+  Since $f$ has at least $5$ distinct real zeros, $f_1, f_2, f_3$ have at least $4, 3, 2$ distinct real zeros
+  respectively. Hence $f + 6f' + 12f'' + 8f'''$ has at least two distinct real zeros. \qed
 
 \end{solution}
 \takeaway{}
@@ -449,12 +790,106 @@ Problems you had already worked are in the appendix, not in the sequence.
   Let $a_0=1$, $a_1=2$, and $a_n=4a_{n-1}-a_{n-2}$ for $n\geq 2$. Find an odd prime factor of $a_{2015}$.
 \end{statement}
 \begin{scratch}
+  Write $x_n = (a_{n - 1}, a_{n})$ for $n \geq 1.$ Then, we have \[
+    x_{n + 1} = (a_{n}, a_{n + 1}) = (a_n, 4a_n - a_{n - 1}) = A x_{n},
+  \]
+  where $A$ is the matrix \[
+    \begin{pmatrix}
+      0 & 1 \\
+      -1 & 4
+    \end{pmatrix}.
+  \]
+  Therefore, we have characteristic polynomial \[
+    p(\lambda) = -\lambda(4 - \lambda) + 1 = \lambda^2 - 4\lambda + 1,
+  \]
+  with roots $\lambda = 2 \pm \sqrt{3}.$
 
+  For the eigenvector of $2 + \sqrt{3}$, we want the null space of \[
+    \begin{pmatrix}
+      -(2 + \sqrt{3}) & 1 \\
+      -1 & (2 + \sqrt{3})^{-1}
+    \end{pmatrix},
+  \]
+  yielding $v = (2 - \sqrt 3, 1).$ Similarly, for the eigenvector of $2 - \sqrt{3}$, we want the null space of \[
+    \begin{pmatrix}
+      -(2 - \sqrt{3}) & 1 \\
+      -1 & (2 - \sqrt{3})^{-1}
+    \end{pmatrix},
+  \]
+  yielding $w = (2 + \sqrt 3, 1),$ since $-(2 - \sqrt 3)(2 + \sqrt 3) + 1 = -1 + 1 = 0.$
+
+  Therefore, writing $\lambda = 2 + \sqrt 3$ and $\mu = 2 - \sqrt 3$ (so $\lambda\mu = 1$, $\lambda + \mu = 4$),
+  diagonalizing $A$ yields \[
+    A = PDP^{-1}, \qquad
+    P =
+    \begin{pmatrix} \mu & \lambda \\ 1 & 1
+    \end{pmatrix}, \qquad
+    D =
+    \begin{pmatrix} \lambda & 0 \\ 0 & \mu
+    \end{pmatrix},
+  \]
+  and therefore, since $x_1 = (a_0, a_1) = (1, 2)$ is the first defined vector, we have \[
+    x_n = A^{n - 1} x_1 = P D^{n - 1} P^{-1} x_1.
+  \]
+  Plugging in, it is easiest to write $x_1$ in the eigenbasis directly: solving $x_1 = c\,v + d\,w$ gives
+  \[
+    c\mu + d\lambda = 1, \qquad c + d = 2.
+  \]
+  Substituting $d = 2 - c$ gives $c(\mu - \lambda) = 1 - 2\lambda,$ i.e.\ $c \cdot (-2\sqrt 3) = -3 - 2\sqrt 3,$ so
+  \[
+    c = \dfrac{3 + 2\sqrt 3}{2\sqrt 3} = \dfrac{2 + \sqrt 3}{2} = \dfrac{\lambda}{2}, \qquad
+    d = 2 - \dfrac{\lambda}{2} = \dfrac{4 - \lambda}{2} = \dfrac{\mu}{2}.
+  \]
+  Since $A v = \lambda v$ and $A w = \mu w,$
+  \[
+    x_n = A^{n-1}\left(\dfrac{\lambda}{2} v + \dfrac{\mu}{2} w\right)
+    = \dfrac{\lambda^{n}}{2} v + \dfrac{\mu^{n}}{2} w,
+  \]
+  and reading off the second coordinate (both $v, w$ have second entry $1$),
+  \[
+    a_n = \dfrac{(2 + \sqrt 3)^n + (2 - \sqrt 3)^n}{2}.
+  \]
+  Check: $n = 0$ gives $1,$ $n = 1$ gives $\frac{4}{2} = 2,$ and the first coordinate gives
+  $a_{n-1} = \frac{\lambda^n \mu + \mu^n \lambda}{2} = \frac{\lambda^{n-1} + \mu^{n-1}}{2},$ consistent.
+
+  Rewriting, we have \[
+    a_n = \dfrac{\lambda^n + \lambda^{-n}}{2}
+  \]
+  for $\lambda = 2 + \sqrt{3}.$ Let us look at the case where $n = mk$ for odd $k.$ Then, we have
+  \begin{align*}
+    a_{mk} &= \dfrac{(\lambda^{m})^k + (\lambda^{-m})^{k}}{2}
+    = \dfrac{(\lambda^m + \lambda^{-m})\sum_{j = 0}^{k - 1} (-1)^j \lambda^{m(k - 1 - j)} \lambda^{-mj}}{2} \\
+    &= a_m \sum_{j = 0}^{k - 1} (-1)^j \lambda^{m(k - 1 - 2j)},
+  \end{align*}
+  using $s^k + t^k = (s + t)(s^{k-1} - s^{k-2}t + \cdots + t^{k-1})$ for odd $k$, with $s = \lambda^m,\ t = \lambda^{-m}$.
+
+  Since $k$ is odd, we have for some integer $K \geq 0,$ $k = 2K + 1.$ Substituting $i = K - j$ (so $i$ runs from $-K$
+  to $K$ and $(-1)^j = (-1)^{K + i}$), the exponent becomes $m(2K - 2j) = 2mi,$ and pairing $\pm i$,
+  \begin{align*}
+    a_{mk} &= a_m \sum_{i = -K}^{K} (-1)^{K + i} \lambda^{2mi}
+    = a_m \left((-1)^K + \sum_{i = 1}^{K} (-1)^{K + i}\left(\lambda^{2mi} + \lambda^{-2mi}\right) \right) \\
+    &= a_m \left((-1)^K + 2\sum_{i = 1}^{K} (-1)^{K + i} a_{2mi}\right).
+  \end{align*}
+  The bracket is an integer, since every $a_j$ is, and hence $a_m \mid a_{mk}.$
+  (Check: $m = 1,$ $k = 3$ gives $a_3 = a_1(2a_2 - 1) = 2 \cdot 13 = 26.$)
+
+  Looking at factors of $2015,$ we have $2015 = 5 \cdot 403$ with $403$ odd, meaning $a_5 \mid a_{2015}.$ From the
+  recurrence, \[
+    a_2 = 7, \quad a_3 = 26, \quad a_4 = 97, \quad a_5 = 4 \cdot 97 - 26 = 362 = 2 \cdot 181.
+  \]
+  $181$ is prime (it is not divisible by $2, 3, 5, 7, 11, 13$, and $17^2 > 181$), so $181$ is an odd prime factor of
+  $a_{2015}.$
 \end{scratch}
 \begin{solution}
 
 \end{solution}
-\takeaway{}
+\takeaway{Recurrence $a_n = c\,a_{n-1} - a_{n-2}$ (characteristic roots multiply to $1$) $\to$ it behaves like
+  $\cos(n\theta)$: $a_n = \frac{\lambda^n + \lambda^{-n}}{2}$. Reach straight for the addition formula
+  $a_{n+m} + a_{n-m} = 2a_n a_m$ (the analogue of $\cos(A+B) + \cos(A-B) = 2\cos A \cos B$), provable by induction from the
+  recurrence. With $n = 2jm$ it gives $a_{(2j+1)m} = 2a_{2jm}a_m - a_{(2j-1)m}$, so by induction $a_m \mid a_{(2j+1)m}$:
+  $a_m$ divides every odd multiple. Then factor the index ($2015 = 5 \cdot 403$) and compute a small term
+  ($a_5 = 362 = 2 \cdot 181$). Diagonalizing and factoring $s^k + t^k$ also works but is much slower.
+Equivalent view: mod $p$ with $p \mid a_m$, the symmetry $a_{m+r} \equiv -a_{m-r}$ makes the zeros repeat every $2m$ steps.}
 
 \putnam{12}{2003}{B1}{Linear algebra}
 \begin{statement}
@@ -465,7 +900,21 @@ Problems you had already worked are in the appendix, not in the sequence.
   holds identically?
 \end{statement}
 \begin{scratch}
+  Answer: no. Rank / dimension argument.
 
+  Suppose it holds. Fix $y = y_0$: the right side becomes $c(y_0)\,a(x) + d(y_0)\,b(x) \in \operatorname{span}\{a, b\},$
+  a space of polynomials in $x$ of dimension $\leq 2.$ So every specialization $1 + y_0 x + y_0^2 x^2$ lies in a
+  space of dimension $\leq 2.$
+
+  Take $y_0 = 0, 1, -1$: the polynomials $1,\ 1 + x + x^2,\ 1 - x + x^2$ (coefficient vectors $(1, y_0, y_0^2)$, a
+  Vandermonde matrix with distinct $y_0$, so invertible). Concretely their span contains $1,$
+  $\frac12\left[(1 + x + x^2) - (1 - x + x^2)\right] = x,$ and $\frac12\left[(1 + x + x^2) + (1 - x + x^2)\right] - 1 = x^2,$
+  so it is all of $\operatorname{span}\{1, x, x^2\},$ dimension $3.$
+
+  $3 \leq 2$, contradiction. So no such polynomials exist.
+
+  (Equivalently: the coefficient matrix of $\sum_{i,j} m_{ij} x^i y^j$ is $I_3$ here, of rank $3,$ but
+  $a(x)c(y) + b(x)d(y)$ has coefficient matrix $\mathbf a \mathbf c^T + \mathbf b \mathbf d^T$ of rank $\leq 2.$)
 \end{scratch}
 \begin{solution}
 
@@ -1805,5 +2254,45 @@ Problems you had already worked are in the appendix, not in the sequence.
   \end{align*}
 \end{solution}
 \takeaway{``Expected number of pairs of X'' $\to$ one indicator per pair of X, not per endpoint. Count crossings as pairs of chords: the 4 endpoints alone decide crossing (1 of 3 pairings), so $\binom n2 \cdot \frac13$ immediately. Needing a $\frac14$ double-counting fix means you counted the wrong objects.}
+
+\extra{}{Extra 3}{Combinatorics and games}
+\begin{statement}
+  Let $n \geq 1$ and $X = \{1, 2, \ldots, n\}$. Let $\mathcal F$ be a family of exactly $2^{n-1}$ distinct subsets of $X$
+  such that any three members of $\mathcal F$ have a common element: $A \cap B \cap C \neq \emptyset$ for all
+  $A, B, C \in \mathcal F$ (not necessarily distinct). Prove that some $x \in X$ belongs to every set in $\mathcal F$.
+\end{statement}
+\begin{scratch}
+  First, notice that for any set $A \subseteq X,$ if $X \setminus A \in \mathcal F,$ then $A \cap (X \setminus A) = \emptyset,$ contradicting the above.
+
+  Hence, for every set $A \in \mathcal F,$ its complement $X \setminus A \not \in \mathcal F.$
+
+  Defining the map $f : \mathcal P(X) \to R$ such that \[
+    f(A) = \{ A, X \setminus A\},
+  \]
+  each $v \in R$ is mapped to by two values in $\mathcal P(X),$ meaning $|R| = 2^{n - 1}.$ Since $|\mathcal F| = 2^{n - 1},$ for every subset $A \subseteq X,$ either $A \in \mathcal F$ or $X \setminus A \in \mathcal F.$
+
+  Now, consider $A \cap B.$ If $A \cap B \not \in \mathcal F,$ then \[
+    X \setminus (A \cap B) \in \mathcal F,
+  \]
+  implying \[
+    A \cap B \cap (X \setminus (A \cap B)) = \emptyset \neq \emptyset,
+  \]
+  which is a contradiction.
+
+  Therefore, $A \cap B \in \mathcal F.$
+
+  Since $\mathcal F$ is finite, applying this repeatedly (induction on the number of sets intersected) gives \[
+    S = \bigcap_{A \in \mathcal F} A \in \mathcal F,
+  \]
+  meaning \[
+    S \cap S \cap S = S \neq \emptyset,
+  \]
+  and therefore there is some element \[x \in \bigcap_{A \in \mathcal F} A,\] as required.
+\end{scratch}
+\begin{solution}
+
+\end{solution}
+\takeaway{Required to prove that there is some element in the intersection of all the sets in $\mathcal F.$ Hence, need some way to generalize from three intersections to all of them, using size of sets.
+}
 
 \end{document}
